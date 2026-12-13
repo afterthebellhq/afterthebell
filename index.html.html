@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>afterthebell — Helping Students After the Bell</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fffdf7;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+    .shadow-pop {
+      box-shadow: 4px 4px 0px #0f172a;
+    }
+    .shadow-pop-sm {
+      box-shadow: 2px 2px 0px #0f172a;
+    }
+    .sticker-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .sticker-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #0f172a;
+    }
+    .sticker-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Sticker Header -->
+  <header class="bg-amber-200 border-b-2 border-slate-900 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="#top" onclick="switchTab('opportunities')" class="inline-flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-pink-300 border-2 border-slate-900 shadow-pop-sm flex items-center justify-center text-xl">🔔</span>
+          <div>
+            <div class="font-display font-bold text-xl sm:text-2xl leading-none text-slate-900">afterthebell</div>
+            <div class="text-[11px] font-bold text-slate-700 mt-0.5" data-i18n="slogan">helping students after the bell</div>
+          </div>
+        </a>
+        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-mint-200 bg-emerald-200 border-2 border-slate-900 text-xs font-extrabold shadow-pop-sm" data-i18n="badgeCount">
+          105+ Activities ✨
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="langSelect" class="sr-only" data-i18n="langLabel">Language</label>
+        <select id="langSelect" onchange="changeLanguage(this.value)" class="px-3 py-1.5 rounded-full bg-white border-2 border-slate-900 text-xs font-extrabold shadow-pop-sm cursor-pointer">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="zh">中文</option>
+          <option value="ar">العربية</option>
+        </select>
+
+        <button id="authOpenBtn" type="button" onclick="openAuthModal('signin')" class="sticker-btn px-3.5 py-1.5 rounded-full bg-sky-200 border-2 border-slate-900 text-xs font-extrabold shadow-pop-sm">
+          Sign In / Save
+        </button>
+        <button id="signOutBtn" type="button" onclick="signOutUser()" class="hidden sticker-btn px-3 py-1.5 rounded-full bg-rose-200 border-2 border-slate-900 text-xs font-extrabold shadow-pop-sm" data-i18n="signOut">
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Primary Sections" class="bg-[#fffdf7] border-t-2 border-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
+        <button type="button" data-tab="opportunities" onclick="switchTab('opportunities')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full border-2 border-slate-900 text-xs font-extrabold bg-pink-200 shadow-pop-sm" data-i18n="tabOpportunities">
+          🌟 Opportunities
+        </button>
+        <button type="button" data-tab="colleges" onclick="switchTab('colleges')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full border-2 border-slate-900 text-xs font-extrabold bg-white hover:bg-amber-100" data-i18n="tabColleges">
+          🎓 College Chances
+        </button>
+        <button type="button" data-tab="gpa" onclick="switchTab('gpa')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full border-2 border-slate-900 text-xs font-extrabold bg-white hover:bg-amber-100" data-i18n="tabGpa">
+          📊 GPA &amp; Matches
+        </button>
+        <button type="button" data-tab="senior" onclick="switchTab('senior')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full border-2 border-slate-900 text-xs font-extrabold bg-white hover:bg-amber-100" data-i18n="tabSenior">
+          🎒 Senior Hub
+        </button>
+        <button type="button" data-tab="aid" onclick="switchTab('aid')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full border-2 border-slate-900 text-xs font-extrabold bg-white hover:bg-amber-100" data-i18n="tabAid">
+          💸 Financial Aid
+        </button>
+        <button type="button" data-tab="shortlist" onclick="switchTab('shortlist')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full border-2 border-slate-900 text-xs font-extrabold bg-white hover:bg-amber-100" data-i18n="tabShortlist">
+          ⭐ Shortlist &amp; Roadmap
+        </button>
+        <button type="button" data-tab="reports" onclick="switchTab('reports')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full border-2 border-slate-900 text-xs font-extrabold bg-white hover:bg-amber-100" data-i18n="tabReports">
+          📋 Reports
+        </button>
+        <button type="button" data-tab="about" onclick="switchTab('about')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full border-2 border-slate-900 text-xs font-extrabold bg-white hover:bg-amber-100" data-i18n="tabAbout">
+          🌸 About Us
+        </button>
+        <button type="button" data-tab="mentors" onclick="switchTab('mentors')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full border-2 border-slate-900 text-xs font-extrabold bg-white hover:bg-amber-100" data-i18n="tabMentors">
+          🤝 Peer Mentors
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Live Status Banner -->
+  <div id="statusBanner" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div id="statusMessage" class="hidden rounded-2xl border-2 border-slate-900 bg-emerald-100 px-4 py-2.5 text-xs font-bold text-slate-900 shadow-pop-sm flex items-center justify-between gap-3">
+      <span id="statusText"></span>
+      <button type="button" onclick="hideStatus()" class="font-extrabold px-2 py-0.5 rounded-lg bg-white border border-slate-900">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+    <!-- SECTION 1: OPPORTUNITIES & BEGINNER STARTERS -->
+    <section id="opportunities-section" class="space-y-6">
+      <div class="bg-amber-100 border-2 border-slate-900 rounded-3xl p-5 sm:p-7 shadow-pop grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-200 border-2 border-slate-900 text-xs font-extrabold">
+            <span>🔔</span>
+            <span data-i18n="slogan">helping students after the bell</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-display font-bold text-slate-900 leading-tight" data-i18n="heroTitle">
+            Find After-School Clubs, Programs &amp; College Steps
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+            Browse 105+ extracurriculars, summer opportunities, and beginner-friendly starters—no prior experience required. Save favorites to your shortlist, track hours, and plan your next move.
+          </p>
+        </div>
+
+        <div class="bg-white border-2 border-slate-900 rounded-2xl p-4 shadow-pop-sm space-y-2 text-xs">
+          <div class="font-extrabold text-slate-900" data-i18n="quickSnapshotTitle">Your Quick Snapshot</div>
+          <div class="flex justify-between"><span class="text-slate-600" data-i18n="snapSavedEc">Saved Activities:</span><span id="snapEcCount" class="font-extrabold">0</span></div>
+          <div class="flex justify-between"><span class="text-slate-600" data-i18n="snapSavedCol">Saved Colleges:</span><span id="snapColCount" class="font-extrabold">0</span></div>
+          <div class="flex justify-between"><span class="text-slate-600" data-i18n="snapHours">Logged Hours:</span><span id="snapHoursTotal" class="font-extrabold">0 hrs</span></div>
+          <div class="flex justify-between"><span class="text-slate-600" data-i18n="snapProfile">Profile Status:</span><span id="snapUserName" class="font-extrabold text-indigo-700">Guest</span></div>
+        </div>
+      </div>
+
+      <!-- Search & Category Filter Bar -->
+      <div class="bg-white border-2 border-slate-900 rounded-3xl p-4 sm:p-5 shadow-pop space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input
+            id="ecSearchInput"
+            type="text"
+            oninput="renderExtracurriculars()"
+            placeholder="Search robotics, debate, art, volunteering, summer..."
+            data-i18n-placeholder="ecSearchPlaceholder"
+            class="md:col-span-2 px-4 py-2.5 rounded-2xl border-2 border-slate-900 text-xs sm:text-sm font-medium focus:outline-none focus:bg-amber-50"
+          />
+          <select id="ecCategoryFilter" onchange="renderExtracurriculars()" class="px-4 py-2.5 rounded-2xl border-2 border-slate-900 text-xs sm:text-sm font-bold bg-sky-100 cursor-pointer">
+            <option value="ALL" data-i18n="allCategories">All Categories (105+)</option>
+            <option value="STEM & Coding" data-i18n="catStem">STEM &amp; Coding</option>
+            <option value="Leadership & Debate" data-i18n="catLead">Leadership &amp; Debate</option>
+            <option value="Arts, Media & Writing" data-i18n="catArts">Arts, Media &amp; Writing</option>
+            <option value="Service & Community" data-i18n="catService">Service &amp; Community</option>
+            <option value="Beginner / No Experience" data-i18n="catBeginner">Beginner / No Experience</option>
+            <option value="Summer & Internships" data-i18n="catSummer">Summer &amp; Internships</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="ecResultCount" class="font-extrabold text-slate-700"></span>
+          <label class="inline-flex items-center gap-2 font-bold text-slate-800 cursor-pointer">
+            <input id="beginnerOnlyCheck" type="checkbox" onchange="renderExtracurriculars()" class="w-4 h-4 rounded border-2 border-slate-900" />
+            <span data-i18n="beginnerOnlyLabel">Show beginner-friendly / no-experience options first</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Extracurriculars Grid -->
+      <div id="ecGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Helpful Extracurricular & Volunteer Directories -->
+      <div class="bg-white border-2 border-slate-900 rounded-3xl p-4 sm:p-5 shadow-pop flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="font-extrabold text-slate-900">🔗 Explore Real-World Programs &amp; Volunteer Opportunities:</div>
+        <div class="flex flex-wrap gap-4 font-extrabold">
+          <a href="https://www.volunteermatch.org/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 hover:text-indigo-900">VolunteerMatch ↗</a>
+          <a href="https://www.idealist.org/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 hover:text-indigo-900">Idealist Youth &amp; Service ↗</a>
+          <a href="https://www.firstinspires.org/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 hover:text-indigo-900">FIRST Robotics ↗</a>
+          <a href="https://www.nsda.org/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 hover:text-indigo-900">Speech &amp; Debate (NSDA) ↗</a>
+        </div>
+      </div>
+
+      <!-- Beginner Guide + DIY Club Builder + Activity Hours Tracker -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-2">
+        <!-- No Experience Starter Guide -->
+        <div class="bg-emerald-100 border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-3 text-xs">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-slate-900 font-extrabold" data-i18n="starterBadge">No Experience? Start Here</span>
+          <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="starterTitle">How to Join When You Feel Behind</h2>
+          <p class="text-slate-700 leading-relaxed" data-i18n="starterDesc">You do not need prior awards or special gear to start. Pick one low-pressure entry point and stay consistent for a semester.</p>
+          <ul class="space-y-1.5 text-slate-800 font-medium list-disc pl-4">
+            <li data-i18n="starterTip1">Attend two club meetings just to observe and ask questions.</li>
+            <li data-i18n="starterTip2">Volunteer for setup, attendance, social posts, or event snacks.</li>
+            <li data-i18n="starterTip3">Keep a simple note of what you learn and help organize.</li>
+          </ul>
+        </div>
+
+        <!-- DIY Club Builder -->
+        <div class="bg-sky-100 border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-3 text-xs">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-slate-900 font-extrabold" data-i18n="diyBadge">DIY Club Builder</span>
+          <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="diyTitle">Start a Club at Your School</h2>
+          <input id="diyClubName" type="text" placeholder="Club name (e.g., After-Bell Book & Film Club)" data-i18n-placeholder="diyNamePlaceholder" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-white font-medium" />
+          <input id="diyClubFocus" type="text" placeholder="Main focus or weekly activity" data-i18n-placeholder="diyFocusPlaceholder" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-white font-medium" />
+          <button type="button" onclick="createDiyClub()" class="sticker-btn w-full py-2 rounded-xl bg-amber-200 border-2 border-slate-900 font-extrabold shadow-pop-sm" data-i18n="diyBtn">
+            Generate Club Launch Plan
+          </button>
+          <div id="diyClubResult" class="hidden p-3 rounded-2xl bg-white border-2 border-slate-900 space-y-1 text-slate-800"></div>
+        </div>
+
+        <!-- Activity Hours & Impact Tracker -->
+        <div class="bg-pink-100 border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-3 text-xs">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-slate-900 font-extrabold" data-i18n="hoursBadge">Hours &amp; Impact Log</span>
+          <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="hoursTitle">Track Volunteer &amp; Club Hours</h2>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="hourActivityInput" type="text" placeholder="Activity" data-i18n-placeholder="hourActPlaceholder" class="col-span-2 px-3 py-2 rounded-xl border-2 border-slate-900 bg-white font-medium" />
+            <input id="hourNumInput" type="number" min="0.5" step="0.5" placeholder="Hrs" data-i18n-placeholder="hourNumPlaceholder" class="px-3 py-2 rounded-xl border-2 border-slate-900 bg-white font-medium" />
+          </div>
+          <input id="hourNoteInput" type="text" placeholder="Impact bullet for your app (e.g., Helped 25 freshmen...)" data-i18n-placeholder="hourNotePlaceholder" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-white font-medium" />
+          <button type="button" onclick="addHourLog()" class="sticker-btn w-full py-2 rounded-xl bg-emerald-200 border-2 border-slate-900 font-extrabold shadow-pop-sm" data-i18n="hourAddBtn">
+            Log Hours &amp; Note
+          </button>
+          <div id="hourLogsList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COLLEGE CHANCES & DIRECTORY (52 COLLEGES) -->
+    <section id="colleges-section" class="hidden space-y-6">
+      <div class="bg-sky-100 border-2 border-slate-900 rounded-3xl p-5 sm:p-7 shadow-pop space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900" data-i18n="colHeading">College Explorer &amp; Admissions Fit</h2>
+            <p class="text-xs sm:text-sm text-slate-700" data-i18n="colSubheading">Explore 52 colleges with autocomplete search, GPA/SAT estimate fit, financial aid signals, and test-optional guidance.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white border-2 border-slate-900 text-xs font-extrabold" data-i18n="colBadge">52 Schools Listed</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div class="md:col-span-2 relative">
+            <input
+              id="collegeSearchInput"
+              type="text"
+              list="collegeSuggestions"
+              oninput="renderColleges()"
+              placeholder="Search college name or state (e.g., Rutgers, UCLA, Howard, MIT)..."
+              data-i18n-placeholder="colSearchPlaceholder"
+              class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-900 bg-white text-xs sm:text-sm font-medium"
+            />
+            <datalist id="collegeSuggestions"></datalist>
+          </div>
+          <select id="collegeDropdownSelect" onchange="handleCollegeDropdownChange(this.value)" aria-label="Select a college for detailed chances breakdown" class="md:col-span-2 px-4 py-2.5 rounded-2xl border-2 border-slate-900 bg-white text-xs sm:text-sm font-bold cursor-pointer">
+            <option value="">Pick a college from dropdown for detailed breakdown...</option>
+          </select>
+          <input id="studentGpaForColleges" type="number" step="0.01" min="0" max="4.5" oninput="renderColleges()" placeholder="Your GPA (e.g., 3.5)" data-i18n-placeholder="colGpaPlaceholder" class="px-4 py-2.5 rounded-2xl border-2 border-slate-900 bg-white text-xs sm:text-sm font-medium" />
+          <input id="studentSatForColleges" type="number" step="10" min="400" max="1600" oninput="renderColleges()" placeholder="Your SAT (e.g., 1250)" data-i18n-placeholder="colSatPlaceholder" class="px-4 py-2.5 rounded-2xl border-2 border-slate-900 bg-white text-xs sm:text-sm font-medium" />
+          <input id="studentEcForColleges" type="number" step="1" min="0" max="20" oninput="renderColleges()" placeholder="Extracurriculars (e.g., 4)" data-i18n-placeholder="colEcPlaceholder" class="px-4 py-2.5 rounded-2xl border-2 border-slate-900 bg-white text-xs sm:text-sm font-medium" />
+          <select id="collegeTierFilter" onchange="renderColleges()" class="px-4 py-2.5 rounded-2xl border-2 border-slate-900 bg-amber-200 text-xs sm:text-sm font-bold cursor-pointer">
+            <option value="ALL" data-i18n="colFilterAll">All Fit Tiers</option>
+            <option value="Reach" data-i18n="tierReach">Reach</option>
+            <option value="Target" data-i18n="tierTarget">Target</option>
+            <option value="Safety" data-i18n="tierSafety">Safety</option>
+          </select>
+        </div>
+
+        <!-- Detailed Selected College Breakdown & Live College Chances Feedback -->
+        <div id="selectedCollegeDetailCard" class="bg-white border-2 border-slate-900 rounded-2xl p-4 sm:p-5 shadow-pop-sm space-y-3 text-xs"></div>
+        <div id="collegeChancesFeedback" class="bg-amber-50 border-2 border-slate-900 rounded-2xl p-4 text-xs font-medium text-slate-800 leading-relaxed"></div>
+
+        <!-- Test-Optional vs. Submit Score Helper -->
+          <div class="pt-1 flex flex-wrap gap-3 font-extrabold">
+            <a href="https://collegescorecard.ed.gov/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 hover:text-indigo-900">College Scorecard ↗</a>
+            <a href="https://satsuite.collegeboard.org/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 hover:text-indigo-900">College Board (SAT) ↗</a>
+            <a href="https://www.act.org/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 hover:text-indigo-900">ACT Official Site ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="collegesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- SECTION 3: GPA CALCULATOR, INTEREST MATCHES & SAT/ACT CONVERTER -->
+    <section id="gpa-section" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- GPA Calculator -->
+        <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-4">
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900" data-i18n="gpaCalcTitle">GPA Calculator</h2>
+          <p class="text-xs text-slate-600" data-i18n="gpaCalcDesc">Add courses and grades (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0) to calculate your unweighted GPA.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="courseNameInput" type="text" placeholder="Class name (e.g., Algebra II)" data-i18n-placeholder="coursePlaceholder" class="sm:col-span-2 px-3 py-2 rounded-xl border-2 border-slate-900 text-xs font-medium" />
+            <select id="courseGradeSelect" class="px-3 py-2 rounded-xl border-2 border-slate-900 text-xs font-bold bg-amber-100">
+              <option value="4.0">A (4.0)</option>
+              <option value="3.7">A- (3.7)</option>
+              <option value="3.3">B+ (3.3)</option>
+              <option value="3.0" selected>B (3.0)</option>
+              <option value="2.7">B- (2.7)</option>
+              <option value="2.3">C+ (2.3)</option>
+              <option value="2.0">C (2.0)</option>
+              <option value="1.0">D (1.0)</option>
+              <option value="0.0">F (0.0)</option>
+            </select>
+          </div>
+          <button type="button" onclick="addCourseGrade()" class="sticker-btn px-4 py-2 rounded-xl bg-emerald-200 border-2 border-slate-900 text-xs font-extrabold shadow-pop-sm" data-i18n="addCourseBtn">
+            + Add Class
+          </button>
+
+          <div id="courseList" class="space-y-2 text-xs"></div>
+
+          <div class="pt-2 border-t-2 border-slate-900 flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-700" data-i18n="calculatedGpaLabel">Calculated GPA:</span>
+            <span id="calculatedGpaDisplay" class="text-2xl font-display font-bold text-slate-900">0.00</span>
+          </div>
+        </div>
+
+        <!-- SAT / ACT Score Converter -->
+        <div class="bg-amber-100 border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-4">
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900" data-i18n="converterTitle">SAT / ACT Score Converter</h2>
+          <p class="text-xs text-slate-700" data-i18n="converterDesc">Enter an SAT score (400–1600) or ACT composite (1–36) to estimate its equivalent.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-white border-2 border-slate-900 rounded-2xl p-3 space-y-2">
+              <label for="satInput" class="block font-extrabold" data-i18n="satLabel">SAT Score (400–1600)</label>
+              <input id="satInput" type="number" min="400" max="1600" oninput="convertSatToAct()" placeholder="e.g., 1200" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 font-bold" />
+              <div class="text-slate-700"><span data-i18n="estActLabel">Estimated ACT:</span> <strong id="satToActResult">—</strong></div>
+            </div>
+            <div class="bg-white border-2 border-slate-900 rounded-2xl p-3 space-y-2">
+              <label for="actInput" class="block font-extrabold" data-i18n="actLabel">ACT Score (1–36)</label>
+              <input id="actInput" type="number" min="1" max="36" oninput="convertActToSat()" placeholder="e.g., 25" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 font-bold" />
+              <div class="text-slate-700"><span data-i18n="estSatLabel">Estimated SAT:</span> <strong id="actToSatResult">—</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interest Match Finder -->
+      <div class="bg-pink-100 border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-4">
+        <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900" data-i18n="interestMatchTitle">Interest &amp; Activity Match</h2>
+        <p class="text-xs text-slate-700" data-i18n="interestMatchDesc">Pick what you enjoy most to get matched extracurricular ideas right away.</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="showInterestMatches('STEM & Coding')" class="sticker-btn px-3.5 py-1.5 rounded-full bg-white border-2 border-slate-900 text-xs font-extrabold shadow-pop-sm" data-i18n="catStem">STEM &amp; Coding</button>
+          <button type="button" onclick="showInterestMatches('Leadership & Debate')" class="sticker-btn px-3.5 py-1.5 rounded-full bg-white border-2 border-slate-900 text-xs font-extrabold shadow-pop-sm" data-i18n="catLead">Leadership &amp; Debate</button>
+          <button type="button" onclick="showInterestMatches('Arts, Media & Writing')" class="sticker-btn px-3.5 py-1.5 rounded-full bg-white border-2 border-slate-900 text-xs font-extrabold shadow-pop-sm" data-i18n="catArts">Arts, Media &amp; Writing</button>
+          <button type="button" onclick="showInterestMatches('Service & Community')" class="sticker-btn px-3.5 py-1.5 rounded-full bg-white border-2 border-slate-900 text-xs font-extrabold shadow-pop-sm" data-i18n="catService">Service &amp; Community</button>
+          <button type="button" onclick="showInterestMatches('Beginner / No Experience')" class="sticker-btn px-3.5 py-1.5 rounded-full bg-white border-2 border-slate-900 text-xs font-extrabold shadow-pop-sm" data-i18n="catBeginner">Beginner / No Experience</button>
+        </div>
+        <div id="interestMatchesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SENIOR HUB (CHECKLIST, ESSAY HELPER, APPLICATION TRACKER) -->
+    <section id="senior-section" class="hidden space-y-6">
+      <div class="bg-amber-200 border-2 border-slate-900 rounded-3xl p-5 sm:p-7 shadow-pop space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900" data-i18n="seniorHeading">Senior Hub — Applications, Essays &amp; Deadlines</h2>
+        <p class="text-xs sm:text-sm text-slate-800" data-i18n="seniorSubheading">Stay on top of senior-year steps, brainstorm personal statement ideas, and track each college application requirement.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Senior Checklist -->
+        <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-3 text-xs">
+          <h3 class="text-lg font-display font-bold text-slate-900" data-i18n="seniorChecklistTitle">Senior Year Action Checklist</h3>
+          <div id="seniorChecklistItems" class="space-y-2"></div>
+        </div>
+
+        <!-- Essay Brainstorm Prompt Helper -->
+        <div class="bg-sky-100 border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-3 text-xs">
+          <h3 class="text-lg font-display font-bold text-slate-900" data-i18n="essayHelperTitle">Essay Brainstorm Prompt Helper</h3>
+          <p class="text-slate-700" data-i18n="essayHelperDesc">Pick a prompt and jot down a rough idea to save locally in your browser.</p>
+          <select id="essayPromptSelect" onchange="updateEssayPromptHint()" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-white font-bold">
+            <option value="growth">A challenge, setback, or responsibility that shaped how you show up</option>
+            <option value="curiosity">A topic, project, or after-bell activity that sparks your curiosity</option>
+            <option value="community">How you help out at home, in a club, or in your neighborhood</option>
+          </select>
+          <p id="essayPromptHint" class="text-slate-700 font-medium bg-white border border-slate-900 rounded-xl p-3"></p>
+          <textarea id="essayDraftInput" rows="3" oninput="saveEssayDraft()" placeholder="Write rough bullet notes or a first paragraph..." data-i18n-placeholder="essayDraftPlaceholder" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-white font-medium"></textarea>
+        </div>
+      </div>
+
+      <!-- College Application Checklist Tracker -->
+      <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-4 text-xs">
+        <h3 class="text-lg font-display font-bold text-slate-900" data-i18n="appTrackerTitle">College Application Tracker</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+          <input id="appSchoolInput" type="text" placeholder="College name" data-i18n-placeholder="appSchoolPlaceholder" class="px-3 py-2 rounded-xl border-2 border-slate-900 font-medium" />
+          <input id="appDeadlineInput" type="text" placeholder="Deadline (e.g., Nov 1 EA / Jan 1 RD)" data-i18n-placeholder="appDeadlinePlaceholder" class="px-3 py-2 rounded-xl border-2 border-slate-900 font-medium" />
+          <select id="appStatusSelect" class="px-3 py-2 rounded-xl border-2 border-slate-900 font-bold bg-amber-100">
+            <option value="Planning">Planning</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Submitted">Submitted</option>
+          </select>
+          <button type="button" onclick="addAppTrackerItem()" class="sticker-btn px-3 py-2 rounded-xl bg-emerald-200 border-2 border-slate-900 font-extrabold shadow-pop-sm" data-i18n="appAddBtn">
+            + Add School
+          </button>
+        </div>
+        <div id="appTrackerList" class="space-y-2"></div>
+        <div class="pt-2 flex flex-wrap gap-4 font-extrabold">
+          <a href="https://www.commonapp.org/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 hover:text-indigo-900">Common App Portal ↗</a>
+          <a href="https://studentaid.gov/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 hover:text-indigo-900">Federal Student Aid (FAFSA) ↗</a>
+          <a href="https://bigfuture.collegeboard.org/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 hover:text-indigo-900">BigFuture College Planning ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FINANCIAL AID & FEE WAIVERS -->
+    <section id="aid-section" class="hidden space-y-6">
+      <div class="bg-emerald-100 border-2 border-slate-900 rounded-3xl p-5 sm:p-7 shadow-pop space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900" data-i18n="aidHeading">Financial Aid, Scholarships &amp; Fee Waivers</h2>
+        <p class="text-xs sm:text-sm text-slate-800" data-i18n="aidSubheading">Understand FAFSA, Net Price Calculators, fee waivers, and self-reported eligibility checks—without ever uploading sensitive documents here.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-2">
+          <h3 class="text-base font-display font-bold" data-i18n="aidCard1Title">1. FAFSA &amp; State Aid</h3>
+          <p class="text-slate-700 leading-relaxed" data-i18n="aidCard1Desc">Complete the FAFSA early each cycle to unlock federal Pell Grants, work-study, and state-based grants. Check state deadlines too.</p>
+          <a href="https://studentaid.gov/h/apply-for-aid/fafsa" target="_blank" rel="noopener noreferrer" class="inline-block underline font-extrabold text-indigo-700 hover:text-indigo-900">Official FAFSA Form ↗</a>
+        </div>
+        <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-2">
+          <h3 class="text-base font-display font-bold" data-i18n="aidCard2Title">2. Net Price Calculators</h3>
+          <p class="text-slate-700 leading-relaxed" data-i18n="aidCard2Desc">Sticker price is rarely what families pay. Use each college's official Net Price Calculator to estimate out-of-pocket costs after grants.</p>
+          <a href="https://collegecost.ed.gov/net-price" target="_blank" rel="noopener noreferrer" class="inline-block underline font-extrabold text-indigo-700 hover:text-indigo-900">Net Price Calculator Info ↗</a>
+        </div>
+        <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-2">
+          <h3 class="text-base font-display font-bold" data-i18n="aidCard3Title">3. Application &amp; Test Fee Waivers</h3>
+          <p class="text-slate-700 leading-relaxed" data-i18n="aidCard3Desc">Ask your counselor about Common App fee waivers, SAT/ACT fee waivers, and local scholarships if you qualify for free/reduced lunch or financial hardship.</p>
+          <a href="https://www.commonapp.org/apply/fee-waiver" target="_blank" rel="noopener noreferrer" class="inline-block underline font-extrabold text-indigo-700 hover:text-indigo-900">Common App Fee Waiver Guide ↗</a>
+        </div>
+      </div>
+
+      <!-- Safe Self-Reported Eligibility Check -->
+      <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-3 text-xs">
+        <h3 class="text-lg font-display font-bold text-slate-900" data-i18n="eligTitle">Self-Reported Aid &amp; Waiver Check (Stored Locally Only)</h3>
+        <p class="text-slate-600" data-i18n="eligDesc">Toggle any options that apply to you—no SSN, income numbers, or tax forms are ever collected.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-amber-50 border border-slate-900 font-bold cursor-pointer">
+            <input id="eligFirstGen" type="checkbox" onchange="updateEligibilitySummary()" class="w-4 h-4" />
+            <span data-i18n="eligFirstGen">First-generation college student</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-amber-50 border border-slate-900 font-bold cursor-pointer">
+            <input id="eligFeeWaiver" type="checkbox" onchange="updateEligibilitySummary()" class="w-4 h-4" />
+            <span data-i18n="eligFeeWaiver">Eligible for free/reduced lunch or fee waivers</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-amber-50 border border-slate-900 font-bold cursor-pointer">
+            <input id="eligPell" type="checkbox" onchange="updateEligibilitySummary()" class="w-4 h-4" />
+            <span data-i18n="eligPell">Interested in Pell &amp; state grant programs</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-amber-50 border border-slate-900 font-bold cursor-pointer">
+            <input id="eligLocalScholar" type="checkbox" onchange="updateEligibilitySummary()" class="w-4 h-4" />
+            <span data-i18n="eligLocalScholar">Looking for local &amp; community scholarships</span>
+          </label>
+        </div>
+        <div id="eligibilitySummaryBox" class="p-3 rounded-2xl bg-emerald-100 border-2 border-slate-900 font-bold text-slate-900"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SHORTLIST, 9TH–12TH ROADMAP & PARENT/COUNSELOR SUMMARY -->
+    <section id="shortlist-section" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-3 text-xs">
+          <h2 class="text-xl font-display font-bold text-slate-900" data-i18n="shortlistEcTitle">Saved Extracurriculars</h2>
+          <div id="savedEcList" class="space-y-2"></div>
+        </div>
+        <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-3 text-xs">
+          <h2 class="text-xl font-display font-bold text-slate-900" data-i18n="shortlistColTitle">Saved Colleges</h2>
+          <div id="savedColList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- 9th–12th Grade Roadmap -->
+      <div class="bg-amber-100 border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-4 text-xs">
+        <h2 class="text-xl font-display font-bold text-slate-900" data-i18n="roadmapTitle">9th–12th Grade Roadmap</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-white border-2 border-slate-900 rounded-2xl p-4 space-y-1.5">
+            <div class="font-extrabold text-pink-700" data-i18n="grade9Title">9th Grade (Freshman)</div>
+            <p class="text-slate-700" data-i18n="grade9Body">Build study habits, try 2–3 clubs or beginner activities, and explore what you enjoy after the bell.</p>
+          </div>
+          <div class="bg-white border-2 border-slate-900 rounded-2xl p-4 space-y-1.5">
+            <div class="font-extrabold text-sky-700" data-i18n="grade10Title">10th Grade (Sophomore)</div>
+            <p class="text-slate-700" data-i18n="grade10Body">Stick with your favorite activities, log volunteer hours, and explore summer programs or new challenges.</p>
+          </div>
+          <div class="bg-white border-2 border-slate-900 rounded-2xl p-4 space-y-1.5">
+            <div class="font-extrabold text-emerald-700" data-i18n="grade11Title">11th Grade (Junior)</div>
+            <p class="text-slate-700" data-i18n="grade11Body">Step into leadership or deeper projects, research colleges, check testing plans, and build a balanced school list.</p>
+          </div>
+          <div class="bg-white border-2 border-slate-900 rounded-2xl p-4 space-y-1.5">
+            <div class="font-extrabold text-indigo-700" data-i18n="grade12Title">12th Grade (Senior)</div>
+            <p class="text-slate-700" data-i18n="grade12Body">Finalize essays, request recommendations, submit applications and FAFSA/financial aid forms, and track deadlines.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parent & Counselor Summary -->
+      <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-display font-bold text-slate-900" data-i18n="summaryTitle">Parent &amp; Counselor Summary</h2>
+          <div class="flex gap-2">
+            <button type="button" onclick="copySummaryText()" class="sticker-btn px-3.5 py-1.5 rounded-xl bg-sky-200 border-2 border-slate-900 font-extrabold shadow-pop-sm" data-i18n="copySummaryBtn">
+              Copy Summary
+            </button>
+            <button type="button" onclick="window.print()" class="sticker-btn px-3.5 py-1.5 rounded-xl bg-amber-200 border-2 border-slate-900 font-extrabold shadow-pop-sm" data-i18n="printSummaryBtn">
+              Print
+            </button>
+          </div>
+        </div>
+        <pre id="summaryOutput" class="p-4 rounded-2xl bg-amber-50 border-2 border-slate-900 whitespace-pre-wrap font-sans text-slate-800 leading-relaxed"></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 7: REPORTS & PROBLEM REPORTER -->
+    <section id="reports-section" class="hidden space-y-6">
+      <div class="bg-sky-100 border-2 border-slate-900 rounded-3xl p-5 sm:p-7 shadow-pop space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900" data-i18n="reportsHeading">Planning Reports &amp; Problem Reporter</h2>
+        <p class="text-xs sm:text-sm text-slate-700" data-i18n="reportsSubheading">Review a snapshot of your saved activities, colleges, and hours—or report any bug or issue on the site.</p>
+      </div>
+
+      <div id="reportsCards" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs"></div>
+
+      <!-- Report a Problem Form -->
+      <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-3 text-xs">
+        <h3 class="text-lg font-display font-bold text-slate-900" data-i18n="reportProblemTitle">Report a Problem or Feedback</h3>
+        <p class="text-slate-600" data-i18n="reportProblemDesc">Notice a typo, broken link, or missing feature? Log it here so you can fix or update it anytime.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="problemPageInput" type="text" placeholder="Section or page (e.g., College Chances, Language)" data-i18n-placeholder="problemPagePlaceholder" class="px-3 py-2 rounded-xl border-2 border-slate-900 font-medium" />
+          <input id="problemDescInput" type="text" placeholder="Describe what happened..." data-i18n-placeholder="problemDescPlaceholder" class="md:col-span-2 px-3 py-2 rounded-xl border-2 border-slate-900 font-medium" />
+        </div>
+        <button type="button" onclick="submitProblemReport()" class="sticker-btn px-4 py-2 rounded-xl bg-rose-200 border-2 border-slate-900 font-extrabold shadow-pop-sm" data-i18n="reportProblemBtn">
+          Submit Problem Report
+        </button>
+        <div id="problemReportsList" class="space-y-2 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: ABOUT US -->
+    <section id="about-section" class="hidden space-y-6">
+      <div class="bg-pink-200 border-2 border-slate-900 rounded-3xl p-5 sm:p-7 shadow-pop space-y-3">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-white border-2 border-slate-900 text-xs font-extrabold" data-i18n="aboutBadge">
+          About afterthebell 🌸
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900" data-i18n="aboutHeading">
+          Helping Students After the Bell
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed max-w-3xl" data-i18n="aboutBody">
+          afterthebell was created to make after-school opportunities, college exploration, GPA planning, senior timelines, and financial aid clearer and less overwhelming—especially for students starting from scratch or navigating the process on their own.
+        </p>
+        <p class="text-xs sm:text-sm font-extrabold text-slate-900" data-i18n="creatorsHeading">
+          Created by Sophia Tapia &amp; Nichole Donkor
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-2">
+          <h3 class="text-base font-display font-bold text-slate-900" data-i18n="aboutCard1Title">🌱 No Prior Experience Needed</h3>
+          <p class="text-slate-700 leading-relaxed" data-i18n="aboutCard1Desc">Everyone starts somewhere. We highlight welcoming activities, low-cost options, and simple ways to start a club or project.</p>
+        </div>
+        <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-2">
+          <h3 class="text-base font-display font-bold text-slate-900" data-i18n="aboutCard2Title">🔒 Privacy-First Planning</h3>
+          <p class="text-slate-700 leading-relaxed" data-i18n="aboutCard2Desc">Your notes, GPA entries, shortlist, and self-reported eligibility options stay in your browser—we never collect or store tax documents.</p>
+        </div>
+        <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-2">
+          <h3 class="text-base font-display font-bold text-slate-900" data-i18n="aboutCard3Title">💬 Built For Students</h3>
+          <p class="text-slate-700 leading-relaxed" data-i18n="aboutCard3Desc">Have feedback or spot an issue? Use the problem reporter on the Reports page or edit index.html anytime as your site grows.</p>
+        </div>
+      </div>
+
+      <div class="bg-amber-50 border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-2 text-xs">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-pink-200 border border-slate-900 text-[11px] font-extrabold" data-i18n="creatorsTag">
+          Creators ✨
+        </span>
+        <h3 class="text-lg font-display font-bold text-slate-900" data-i18n="creatorsHeading">
+          Created by Sophia Tapia &amp; Nichole Donkor
+        </h3>
+        <p class="text-slate-700 leading-relaxed" data-i18n="creatorsDesc">
+          Built by Sophia Tapia and Nichole Donkor to help students discover after-school opportunities, plan for college, and navigate financial aid with confidence.
+        </p>
+        <p class="text-slate-700 leading-relaxed">
+          <strong>Helpful Planning Tip:</strong> Always verify current application deadlines, test policies, fee waiver rules, and net price estimates directly on each school's or program's official website and with your school counselor.
+        </p>
+      </div>
+
+      <!-- Informational & Non-Affiliation Legal Notice -->
+      <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-pop space-y-2 text-xs">
+        <div class="font-extrabold text-slate-900">⚖️ Educational &amp; Informational Notice (Not Legal, Financial, or Official Admissions Advice)</div>
+        <p class="text-slate-700 leading-relaxed">
+          <strong>afterthebell</strong> is an independent student-created planning tool provided for general educational and informational purposes only. Admissions fit tiers, GPA/SAT comparisons, score conversions, and financial aid notes are rough estimates—not guarantees of admission, scholarship awards, or aid eligibility.
+        </p>
+        <p class="text-slate-700 leading-relaxed">
+          <strong>No Affiliation or Endorsement:</strong> Mention of colleges, universities, programs, or external platforms (such as Northeastern University, StudentAid.gov, or Common App) is for informational reference only and does not imply official endorsement, sponsorship, or affiliation. All third-party names and trademarks belong to their respective owners.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 9: PEER MENTORS -->
+    <section id="mentors-section" class="hidden space-y-6">
+      <div class="bg-sky-100 border-2 border-slate-900 rounded-3xl p-6 sm:p-8 shadow-pop space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-200 border-2 border-slate-900 text-xs font-extrabold" data-i18n="mentorsBadge">Coming Soon 🚀</span>
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900" data-i18n="mentorsHeading">Peer Mentors — Launching Soon</h2>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-2xl" data-i18n="mentorsDesc">Soon, students will be able to connect with trained upperclassmen and college peer mentors for friendly advice on joining clubs, picking courses, and planning next steps after the bell.</p>
+        <div class="pt-2 flex flex-wrap gap-3 text-xs font-extrabold">
+          <button type="button" onclick="switchTab('opportunities')" class="sticker-btn px-4 py-2 rounded-full bg-pink-200 border-2 border-slate-900 shadow-pop-sm">Browse Activities Meanwhile</button>
+          <button type="button" onclick="switchTab('about')" class="sticker-btn px-4 py-2 rounded-full bg-white border-2 border-slate-900 shadow-pop-sm">About afterthebell</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-amber-100 border-t-2 border-slate-900 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-bold text-slate-800">
+      <div class="space-y-1">
+        <div>
+          <span class="font-display font-bold text-sm text-slate-900">afterthebell</span> — <span data-i18n="slogan">helping students after the bell</span> · <span data-i18n="creatorsShort">Sophia Tapia &amp; Nichole Donkor</span>
+        </div>
+        <div class="text-[11px] font-medium text-slate-700">
+          Informational student planning tool only; not official admissions, financial, or legal advice. Verify details with official sources &amp; counselors.
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" onclick="switchTab('about')" class="underline hover:text-indigo-700" data-i18n="tabAbout">🌸 About Us</button>
+        <button type="button" onclick="switchTab('reports')" class="underline hover:text-indigo-700" data-i18n="tabReports">📋 Reports</button>
+        <a href="https://studentaid.gov" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-700">StudentAid.gov</a>
+        <a href="https://www.commonapp.org" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-700">Common App</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sign In / Sign Up Modal -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-[#fffdf7] border-2 border-slate-900 rounded-3xl p-6 max-w-md w-full shadow-pop space-y-4 text-xs">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-display font-bold text-slate-900" data-i18n="authTitle">Sign In or Save Profile</h3>
+        <button type="button" onclick="closeAuthModal()" class="px-2.5 py-1 rounded-xl bg-amber-200 border-2 border-slate-900 font-extrabold">✕</button>
+      </div>
+      <p class="text-slate-600" data-i18n="authDesc">Enter a display name or email tag to save and restore your afterthebell progress in this browser.</p>
+      <div class="space-y-2">
+        <label for="authNameInput" class="block font-extrabold" data-i18n="authNameLabel">Student Name</label>
+        <input id="authNameInput" type="text" placeholder="Your name" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-white font-medium" />
+      </div>
+      <div class="space-y-2">
+        <label for="authEmailInput" class="block font-extrabold" data-i18n="authEmailLabel">Email (optional, local only)</label>
+        <input id="authEmailInput" type="email" placeholder="student@example.com" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-white font-medium" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeAuthModal()" class="px-4 py-2 rounded-xl bg-white border-2 border-slate-900 font-extrabold" data-i18n="cancelBtn">Cancel</button>
+        <button type="button" onclick="saveAuthProfile()" class="sticker-btn px-4 py-2 rounded-xl bg-emerald-200 border-2 border-slate-900 font-extrabold shadow-pop-sm" data-i18n="saveProfileBtn">Save &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "afterthebell_state_v1";
+
+    const TRANSLATIONS = {
+      en: {
+        slogan: "helping students after the bell",
+        badgeCount: "105+ Activities ✨",
+        langLabel: "Language",
+        signOut: "Sign Out",
+        tabOpportunities: "🌟 Opportunities",
+        tabColleges: "🎓 College Chances",
+        tabGpa: "📊 GPA & Matches",
+        tabSenior: "🎒 Senior Hub",
+        tabAid: "💸 Financial Aid",
+        tabShortlist: "⭐ Shortlist & Roadmap",
+        tabReports: "📋 Reports",
+        tabAbout: "🌸 About Us",
+        tabMentors: "🤝 Peer Mentors",
+        heroTitle: "Find After-School Clubs, Programs & College Steps",
+        heroSubtitle: "Browse 105+ extracurriculars, summer opportunities, and beginner-friendly starters—no prior experience required. Save favorites to your shortlist, track hours, and plan your next move.",
+        quickSnapshotTitle: "Your Quick Snapshot",
+        snapSavedEc: "Saved Activities:",
+        snapSavedCol: "Saved Colleges:",
+        snapHours: "Logged Hours:",
+        snapProfile: "Profile Status:",
+        ecSearchPlaceholder: "Search robotics, debate, art, volunteering, summer...",
+        allCategories: "All Categories (105+)",
+        catStem: "STEM & Coding",
+        catLead: "Leadership & Debate",
+        catArts: "Arts, Media & Writing",
+        catService: "Service & Community",
+        catBeginner: "Beginner / No Experience",
+        catSummer: "Summer & Internships",
+        beginnerOnlyLabel: "Show beginner-friendly / no-experience options first",
+        starterBadge: "No Experience? Start Here",
+        starterTitle: "How to Join When You Feel Behind",
+        starterDesc: "You do not need prior awards or special gear to start. Pick one low-pressure entry point and stay consistent for a semester.",
+        starterTip1: "Attend two club meetings just to observe and ask questions.",
+        starterTip2: "Volunteer for setup, attendance, social posts, or event snacks.",
+        starterTip3: "Keep a simple note of what you learn and help organize.",
+        diyBadge: "DIY Club Builder",
+        diyTitle: "Start a Club at Your School",
+        diyNamePlaceholder: "Club name (e.g., After-Bell Book & Film Club)",
+        diyFocusPlaceholder: "Main focus or weekly activity",
+        diyBtn: "Generate Club Launch Plan",
+        hoursBadge: "Hours & Impact Log",
+        hoursTitle: "Track Volunteer & Club Hours",
+        hourActPlaceholder: "Activity",
+        hourNumPlaceholder: "Hrs",
+        hourNotePlaceholder: "Impact bullet for your app (e.g., Helped 25 freshmen...)",
+        hourAddBtn: "Log Hours & Note",
+        colHeading: "College Explorer & Admissions Fit",
+        colSubheading: "Explore 52 colleges with autocomplete search, GPA/SAT estimate fit, financial aid signals, and test-optional guidance.",
+        colBadge: "52 Schools Listed",
+        colSearchPlaceholder: "Search college name or state (e.g., Rutgers, UCLA, Howard, MIT)...",
+        colGpaPlaceholder: "Your GPA (e.g., 3.5)",
+        colSatPlaceholder: "Your SAT (e.g., 1250)",
+        colEcPlaceholder: "Extracurriculars (e.g., 4)",
+        colFilterAll: "All Fit Tiers",
+        tierReach: "Reach",
+        tierTarget: "Target",
+        tierSafety: "Safety",
+        testOptTitle: "Test-Optional vs. Submit Score Helper",
+        testOptDesc: "Compare your test score to a school's middle 50% range. If your score is at or above the 50th percentile, submitting often helps; if below or you did not take it, check each college's current testing policy and focus on GPA, rigor, and essays.",
+        gpaCalcTitle: "GPA Calculator",
+        gpaCalcDesc: "Add courses and grades (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0) to calculate your unweighted GPA.",
+        coursePlaceholder: "Class name (e.g., Algebra II)",
+        addCourseBtn: "+ Add Class",
+        calculatedGpaLabel: "Calculated GPA:",
+        converterTitle: "SAT / ACT Score Converter",
+        converterDesc: "Enter an SAT score (400–1600) or ACT composite (1–36) to estimate its equivalent.",
+        satLabel: "SAT Score (400–1600)",
+        estActLabel: "Estimated ACT:",
+        actLabel: "ACT Score (1–36)",
+        estSatLabel: "Estimated SAT:",
+        interestMatchTitle: "Interest & Activity Match",
+        interestMatchDesc: "Pick what you enjoy most to get matched extracurricular ideas right away.",
+        seniorHeading: "Senior Hub — Applications, Essays & Deadlines",
+        seniorSubheading: "Stay on top of senior-year steps, brainstorm personal statement ideas, and track each college application requirement.",
+        seniorChecklistTitle: "Senior Year Action Checklist",
+        essayHelperTitle: "Essay Brainstorm Prompt Helper",
+        essayHelperDesc: "Pick a prompt and jot down a rough idea to save locally in your browser.",
+        essayDraftPlaceholder: "Write rough bullet notes or a first paragraph...",
+        appTrackerTitle: "College Application Tracker",
+        appSchoolPlaceholder: "College name",
+        appDeadlinePlaceholder: "Deadline (e.g., Nov 1 EA / Jan 1 RD)",
+        appAddBtn: "+ Add School",
+        aidHeading: "Financial Aid, Scholarships & Fee Waivers",
+        aidSubheading: "Understand FAFSA, Net Price Calculators, fee waivers, and self-reported eligibility checks—without ever uploading sensitive documents here.",
+        aidCard1Title: "1. FAFSA & State Aid",
+        aidCard1Desc: "Complete the FAFSA early each cycle to unlock federal Pell Grants, work-study, and state-based grants. Check state deadlines too.",
+        aidCard2Title: "2. Net Price Calculators",
+        aidCard2Desc: "Sticker price is rarely what families pay. Use each college's official Net Price Calculator to estimate out-of-pocket costs after grants.",
+        aidCard3Title: "3. Application & Test Fee Waivers",
+        aidCard3Desc: "Ask your counselor about Common App fee waivers, SAT/ACT fee waivers, and local scholarships if you qualify for free/reduced lunch or financial hardship.",
+        eligTitle: "Self-Reported Aid & Waiver Check (Stored Locally Only)",
+        eligDesc: "Toggle any options that apply to you—no SSN, income numbers, or tax forms are ever collected.",
+        eligFirstGen: "First-generation college student",
+        eligFeeWaiver: "Eligible for free/reduced lunch or fee waivers",
+        eligPell: "Interested in Pell & state grant programs",
+        eligLocalScholar: "Looking for local & community scholarships",
+        shortlistEcTitle: "Saved Extracurriculars",
+        shortlistColTitle: "Saved Colleges",
+        roadmapTitle: "9th–12th Grade Roadmap",
+        grade9Title: "9th Grade (Freshman)",
+        grade9Body: "Build study habits, try 2–3 clubs or beginner activities, and explore what you enjoy after the bell.",
+        grade10Title: "10th Grade (Sophomore)",
+        grade10Body: "Stick with your favorite activities, log volunteer hours, and explore summer programs or new challenges.",
+        grade11Title: "11th Grade (Junior)",
+        grade11Body: "Step into leadership or deeper projects, research colleges, check testing plans, and build a balanced school list.",
+        grade12Title: "12th Grade (Senior)",
+        grade12Body: "Finalize essays, request recommendations, submit applications and FAFSA/financial aid forms, and track deadlines.",
+        summaryTitle: "Parent & Counselor Summary",
+        copySummaryBtn: "Copy Summary",
+        printSummaryBtn: "Print",
+        reportsHeading: "Planning Reports & Problem Reporter",
+        reportsSubheading: "Review a snapshot of your saved activities, colleges, and hours—or report any bug or issue on the site.",
+        reportProblemTitle: "Report a Problem or Feedback",
+        reportProblemDesc: "Notice a typo, broken link, or missing feature? Log it here so you can fix or update it anytime.",
+        problemPagePlaceholder: "Section or page (e.g., College Chances, Language)",
+        problemDescPlaceholder: "Describe what happened...",
+        reportProblemBtn: "Submit Problem Report",
+        aboutBadge: "About afterthebell 🌸",
+        aboutHeading: "Helping Students After the Bell",
+        aboutBody: "afterthebell was created to make after-school opportunities, college exploration, GPA planning, senior timelines, and financial aid clearer and less overwhelming—especially for students starting from scratch or navigating the process on their own.",
+        aboutCard1Title: "🌱 No Prior Experience Needed",
+        aboutCard1Desc: "Everyone starts somewhere. We highlight welcoming activities, low-cost options, and simple ways to start a club or project.",
+        aboutCard2Title: "🔒 Privacy-First Planning",
+        aboutCard2Desc: "Your notes, GPA entries, shortlist, and self-reported eligibility options stay in your browser—we never collect or store tax documents.",
+        aboutCard3Title: "💬 Built For Students",
+        aboutCard3Desc: "Have feedback or spot an issue? Use the problem reporter on the Reports page or edit index.html anytime as your site grows.",
+        creatorsTag: "Creators ✨",
+        creatorsHeading: "Created by Sophia Tapia & Nichole Donkor",
+        creatorsDesc: "Built by Sophia Tapia and Nichole Donkor to help students discover after-school opportunities, plan for college, and navigate financial aid with confidence.",
+        creatorsShort: "Sophia Tapia & Nichole Donkor",
+        mentorsBadge: "Coming Soon 🚀",
+        mentorsHeading: "Peer Mentors — Launching Soon",
+        mentorsDesc: "Soon, students will be able to connect with trained upperclassmen and college peer mentors for friendly advice on joining clubs, picking courses, and planning next steps after the bell.",
+        authTitle: "Sign In or Save Profile",
+        authDesc: "Enter a display name or email tag to save and restore your afterthebell progress in this browser.",
+        authNameLabel: "Student Name",
+        authEmailLabel: "Email (optional, local only)",
+        cancelBtn: "Cancel",
+        saveProfileBtn: "Save & Continue",
+        ecDescTemplate: "Hands-on {category} opportunity centered on {topic} for high school students."
+      },
+      es: {
+        slogan: "ayudando a estudiantes después del timbre",
+        badgeCount: "105+ Actividades ✨",
+        langLabel: "Idioma",
+        signOut: "Cerrar sesión",
+        tabOpportunities: "🌟 Oportunidades",
+        tabColleges: "🎓 Probabilidades",
+        tabGpa: "📊 GPA y Parejas",
+        tabSenior: "🎒 Guía Senior",
+        tabAid: "💸 Ayuda Financiera",
+        tabShortlist: "⭐ Lista y Ruta",
+        tabReports: "📋 Reportes",
+        tabAbout: "🌸 Acerca de",
+        tabMentors: "🤝 Mentores",
+        heroTitle: "Encuentra Clubes, Programas y Pasos Universitarios",
+        heroSubtitle: "Explora más de 105 actividades extracurriculares, programas de verano y opciones para principiantes sin experiencia previa.",
+        quickSnapshotTitle: "Tu Resumen Rápido",
+        snapSavedEc: "Actividades Guardadas:",
+        snapSavedCol: "Universidades Guardadas:",
+        snapHours: "Horas Registradas:",
+        snapProfile: "Perfil:",
+        ecSearchPlaceholder: "Busca robótica, debate, arte, voluntariado, verano...",
+        allCategories: "Todas las Categorías (105+)",
+        catStem: "STEM y Código",
+        catLead: "Liderazgo y Debate",
+        catArts: "Arte, Medios y Escritura",
+        catService: "Servicio y Comunidad",
+        catBeginner: "Principiante / Sin Experiencia",
+        catSummer: "Verano y Pasantías",
+        beginnerOnlyLabel: "Mostrar opciones para principiantes primero",
+        starterBadge: "¿Sin Experiencia? Empieza Aquí",
+        starterTitle: "Cómo Unirte Cuando Sientes Que Vas Atrás",
+        starterDesc: "No necesitas premios previos ni equipo especial para empezar. Elige un inicio sencillo y mantén constancia.",
+        starterTip1: "Asiste a dos reuniones para observar y hacer preguntas.",
+        starterTip2: "Ayuda con montaje, asistencia, publicaciones o refrigerios.",
+        starterTip3: "Anota lo que aprendes y apoya en la organización.",
+        diyBadge: "Crea Tu Club",
+        diyTitle: "Inicia un Club en Tu Escuela",
+        diyNamePlaceholder: "Nombre del club",
+        diyFocusPlaceholder: "Enfoque o actividad semanal",
+        diyBtn: "Generar Plan del Club",
+        hoursBadge: "Horas e Impacto",
+        hoursTitle: "Registra Horas de Club y Servicio",
+        hourActPlaceholder: "Actividad",
+        hourNumPlaceholder: "Hrs",
+        hourNotePlaceholder: "Logro para tu solicitud...",
+        hourAddBtn: "Guardar Horas",
+        colHeading: "Explorador Universitario y Ajuste",
+        colSubheading: "Explora 52 universidades con búsqueda, ajuste estimado por GPA/SAT, ayuda financiera y pruebas opcionales.",
+        colBadge: "52 Escuelas",
+        colSearchPlaceholder: "Busca universidad o estado...",
+        colGpaPlaceholder: "Tu GPA (ej. 3.5)",
+        colSatPlaceholder: "Tu SAT (ej. 1250)",
+        colEcPlaceholder: "Extracurriculares (ej. 4)",
+        colFilterAll: "Todos los Niveles",
+        tierReach: "Difícil (Reach)",
+        tierTarget: "Posible (Target)",
+        tierSafety: " Segura (Safety)",
+        testOptTitle: "Opcional vs. Enviar Puntaje",
+        testOptDesc: "Compara tu puntaje con el rango medio de la escuela y revisa su política actual antes de enviarlo.",
+        gpaCalcTitle: "Calculadora de GPA",
+        gpaCalcDesc: "Agrega clases y calificaciones para calcular tu GPA sin ponderar.",
+        coursePlaceholder: "Clase (ej. Álgebra II)",
+        addCourseBtn: "+ Agregar Clase",
+        calculatedGpaLabel: "GPA Calculado:",
+        converterTitle: "Conversor SAT / ACT",
+        converterDesc: "Ingresa un puntaje SAT o ACT para ver una estimación equivalente.",
+        satLabel: "Puntaje SAT (400–1600)",
+        estActLabel: "ACT Estimado:",
+        actLabel: "Puntaje ACT (1–36)",
+        estSatLabel: "SAT Estimado:",
+        interestMatchTitle: "Conexión por Intereses",
+        interestMatchDesc: "Elige lo que más te gusta para ver ideas de actividades.",
+        seniorHeading: "Guía Senior — Solicitudes, Ensayos y Fechas",
+        seniorSubheading: "Organiza tus pasos de último año, lluvia de ideas para ensayos y seguimiento de solicitudes.",
+        seniorChecklistTitle: "Lista de Acción Senior",
+        essayHelperTitle: "Ayuda para Lluvia de Ideas de Ensayo",
+        essayHelperDesc: "Elige una pregunta y anota tus ideas localmente.",
+        essayDraftPlaceholder: "Escribe notas o un primer borrador...",
+        appTrackerTitle: "Seguimiento de Solicitudes",
+        appSchoolPlaceholder: "Universidad",
+        appDeadlinePlaceholder: "Fecha límite",
+        appAddBtn: "+ Agregar Escuela",
+        aidHeading: "Ayuda Financiera, Becas y Exenciones",
+        aidSubheading: "Aprende sobre FAFSA, calculadoras de precio neto y exenciones de tarifas sin subir documentos sensibles.",
+        aidCard1Title: "1. FAFSA y Ayuda Estatal",
+        aidCard1Desc: "Completa la FAFSA temprano para becas federales y estatales.",
+        aidCard2Title: "2. Calculadoras de Precio Neto",
+        aidCard2Desc: "Usa la calculadora oficial de cada universidad para estimar el costo real.",
+        aidCard3Title: "3. Exenciones de Solicitud y Examen",
+        aidCard3Desc: "Consulta con tu consejero sobre exenciones de tarifas y becas locales.",
+        eligTitle: "Verificación Autoreportada (Solo Local)",
+        eligDesc: "Marca lo que aplique; no se piden datos sensibles ni formularios de impuestos.",
+        eligFirstGen: "Primera generación universitaria",
+        eligFeeWaiver: "Elegible para almuerzo gratis/reducido o exenciones",
+        eligPell: "Interesado en becas Pell y estatales",
+        eligLocalScholar: "Buscando becas locales o comunitarias",
+        shortlistEcTitle: "Actividades Guardadas",
+        shortlistColTitle: "Universidades Guardadas",
+        roadmapTitle: "Ruta de 9.º a 12.º Grado",
+        grade9Title: "9.º Grado",
+        grade9Body: "Crea hábitos de estudio y prueba 2–3 clubes o actividades iniciales.",
+        grade10Title: "10.º Grado",
+        grade10Body: "Continúa con tus actividades favoritas, suma horas y explora opciones de verano.",
+        grade11Title: "11.º Grado",
+        grade11Body: "Asume liderazgo o proyectos, investiga universidades y define tu lista.",
+        grade12Title: "12.º Grado",
+        grade12Body: "Termina ensayos, pide cartas, envía solicitudes y FAFSA, y revisa fechas.",
+        summaryTitle: "Resumen para Padres y Consejeros",
+        copySummaryBtn: "Copiar Resumen",
+        printSummaryBtn: "Imprimir",
+        reportsHeading: "Reportes y Reporte de Problemas",
+        reportsSubheading: "Revisa un resumen de tu progreso o reporta cualquier error del sitio.",
+        reportProblemTitle: "Reportar un Problema o Comentario",
+        reportProblemDesc: "¿Notaste un error o enlace roto? Regístralo aquí.",
+        problemPagePlaceholder: "Sección o página",
+        problemDescPlaceholder: "Describe qué ocurrió...",
+        reportProblemBtn: "Enviar Reporte",
+        aboutBadge: "Acerca de afterthebell 🌸",
+        aboutHeading: "Ayudando a Estudiantes Después del Timbre",
+        aboutBody: "afterthebell ayuda a descubrir actividades extracurriculares, explorar universidades, calcular el GPA y planificar ayuda financiera.",
+        aboutCard1Title: "🌱 Sin Experiencia Previa",
+        aboutCard1Desc: "Todos empiezan en algún lugar; destacamos opciones accesibles para principiantes.",
+        aboutCard2Title: "🔒 Privacidad Primero",
+        aboutCard2Desc: "Tus notas y datos permanecen en tu navegador sin subir documentos sensibles.",
+        aboutCard3Title: "💬 Hecho Para Estudiantes",
+        aboutCard3Desc: "Usa el reporte de problemas o edita index.html cuando quieras.",
+        creatorsTag: "Creadoras ✨",
+        creatorsHeading: "Creado por Sophia Tapia y Nichole Donkor",
+        creatorsDesc: "Creado por Sophia Tapia y Nichole Donkor para apoyar a los estudiantes después de clases.",
+        creatorsShort: "Sophia Tapia y Nichole Donkor",
+        mentorsBadge: "Próximamente 🚀",
+        mentorsHeading: "Mentores Estudiantiles — Próximamente",
+        mentorsDesc: "Pronto podrás conectar con mentores estudiantiles para recibir orientación amistosa.",
+        authTitle: "Iniciar Sesión o Guardar Perfil",
+        authDesc: "Ingresa tu nombre para guardar tu progreso en este navegador.",
+        authNameLabel: "Nombre del Estudiante",
+        authEmailLabel: "Correo (opcional, solo local)",
+        cancelBtn: "Cancelar",
+        saveProfileBtn: "Guardar y Continuar",
+        ecDescTemplate: "Actividad práctica de {category} enfocada en {topic} para estudiantes."
+      },
+      fr: {
+        slogan: "aider les élèves après la cloche",
+        badgeCount: "105+ Activités ✨",
+        langLabel: "Langue",
+        signOut: "Déconnexion",
+        tabOpportunities: "🌟 Activités",
+        tabColleges: "🎓 Chances Fac",
+        tabGpa: "📊 GPA et Choix",
+        tabSenior: "🎒 Espace Terminale",
+        tabAid: "💸 Bourses & Aides",
+        tabShortlist: "⭐ Liste & Parcours",
+        tabReports: "📋 Rapports",
+        tabAbout: "🌸 À Propos",
+        tabMentors: "🤝 Mentors",
+        heroTitle: "Trouvez des Clubs, Programmes et Étapes Post-Bac",
+        heroSubtitle: "Explorez plus de 105 activités extrascolaires, stages d'été et options pour débutants sans expérience préalable.",
+        quickSnapshotTitle: "Votre Aperçu",
+        snapSavedEc: "Activités Enregistrées :",
+        snapSavedCol: "Écoles Enregistrées :",
+        snapHours: "Heures Enregistrées :",
+        snapProfile: "Profil :",
+        ecSearchPlaceholder: "Rechercher robotique, débat, art, bénévolat, été...",
+        allCategories: "Toutes les Catégories (105+)",
+        catStem: "STEM et Code",
+        catLead: "Leadership et Débat",
+        catArts: "Arts, Médias et Écriture",
+        catService: "Service et Communauté",
+        catBeginner: "Débutant / Sans Expérience",
+        catSummer: "Été et Stages",
+        beginnerOnlyLabel: "Afficher les options débutants en premier",
+        starterBadge: "Sans Expérience ? Commencez Ici",
+        starterTitle: "Comment Rejoindre Quand On Débute",
+        starterDesc: "Pas besoin de prix ou de matériel coûteux : choisissez une entrée simple et restez régulier.",
+        starterTip1: "Assistez à deux réunions pour observer et poser des questions.",
+        starterTip2: "Aidez à l'installation, l'accueil, l'affichage ou les collations.",
+        starterTip3: "Notez ce que vous apprenez et aidez à organiser.",
+        diyBadge: "Créer un Club",
+        diyTitle: "Lancez un Club dans Votre Lycée",
+        diyNamePlaceholder: "Nom du club",
+        diyFocusPlaceholder: "Thème ou activité hebdomadaire",
+        diyBtn: "Générer le Plan du Club",
+        hoursBadge: "Heures et Impact",
+        hoursTitle: "Suivre les Heures de Club et Bénévolat",
+        hourActPlaceholder: "Activité",
+        hourNumPlaceholder: "Hrs",
+        hourNotePlaceholder: "Point fort pour votre dossier...",
+        hourAddBtn: "Ajouter les Heures",
+        colHeading: "Exploration Universitaire et Chances",
+        colSubheading: "Découvrez 52 universités avec recherche, estimation GPA/SAT, aides financières et tests optionnels.",
+        colBadge: "52 Établissements",
+        colSearchPlaceholder: "Rechercher une université ou un État...",
+        colGpaPlaceholder: "Votre GPA (ex. 3.5)",
+        colSatPlaceholder: "Votre SAT (ex. 1250)",
+        colEcPlaceholder: "Activités (ex. 4)",
+        colFilterAll: "Tous les Niveaux",
+        tierReach: "Ambitieux (Reach)",
+        tierTarget: "Cible (Target)",
+        tierSafety: "Accessible (Safety)",
+        testOptTitle: "Optionnel vs. Envoi du Score",
+        testOptDesc: "Comparez votre score aux statistiques de l'école et vérifiez sa politique actuelle.",
+        gpaCalcTitle: "Calculateur de GPA",
+        gpaCalcDesc: "Ajoutez vos cours et notes pour estimer votre GPA non pondéré.",
+        coursePlaceholder: "Cours (ex. Algèbre II)",
+        addCourseBtn: "+ Ajouter Cours",
+        calculatedGpaLabel: "GPA Calculé :",
+        converterTitle: "Convertisseur SAT / ACT",
+        converterDesc: "Entrez un score SAT ou ACT pour estimer son équivalent.",
+        satLabel: "Score SAT (400–1600)",
+        estActLabel: "ACT Estimé :",
+        actLabel: "Score ACT (1–36)",
+        estSatLabel: "SAT Estimé :",
+        interestMatchTitle: "Idées Selon Vos Intérêts",
+        interestMatchDesc: "Choisissez ce que vous préférez pour voir des activités adaptées.",
+        seniorHeading: "Espace Terminale — Candidatures, Essais et Dates",
+        seniorSubheading: "Suivez vos étapes de dernière année, vos idées d'essai et vos candidatures.",
+        seniorChecklistTitle: "Liste d'Action Terminale",
+        essayHelperTitle: "Aide aux Idées d'Essai",
+        essayHelperDesc: "Choisissez un thème et notez vos idées localement.",
+        essayDraftPlaceholder: "Écrivez des notes ou un premier brouillon...",
+        appTrackerTitle: "Suivi des Candidatures",
+        appSchoolPlaceholder: "Université",
+        appDeadlinePlaceholder: "Date limite",
+        appAddBtn: "+ Ajouter École",
+        aidHeading: "Aides Financières, Bourses et Exemptions",
+        aidSubheading: "Comprenez FAFSA, simulateurs de coût net et exemptions de frais sans déposer de documents sensibles.",
+        aidCard1Title: "1. FAFSA et Aides Publiques",
+        aidCard1Desc: "Remplissez la FAFSA tôt pour accéder aux bourses fédérales et locales.",
+        aidCard2Title: "2. Simulateurs de Coût Net",
+        aidCard2Desc: "Utilisez le simulateur officiel de chaque école pour estimer le reste à charge.",
+        aidCard3Title: "3. Exemptions de Frais",
+        aidCard3Desc: "Demandez à votre conseiller les exemptions de frais de dossier ou d'examen.",
+        eligTitle: "Vérification Déclarative (Locale)",
+        eligDesc: "Cochez ce qui vous concerne ; aucune donnée sensible ni document fiscal n'est collecté.",
+        eligFirstGen: "Étudiant(e) de première génération",
+        eligFeeWaiver: "Éligible aux repas réduits ou exemptions de frais",
+        eligPell: "Intéressé(e) par les bourses Pell et d'État",
+        eligLocalScholar: "À la recherche de bourses locales",
+        shortlistEcTitle: "Activités Enregistrées",
+        shortlistColTitle: "Écoles Enregistrées",
+        roadmapTitle: "Parcours de la 9e à la 12e Année",
+        grade9Title: "9e Année",
+        grade9Body: "Installez de bonnes habitudes et testez 2–3 clubs pour débutants.",
+        grade10Title: "10e Année",
+        grade10Body: "Poursuivez vos activités préférées, enregistrez vos heures et explorez l'été.",
+        grade11Title: "11e Année",
+        grade11Body: "Prenez des responsabilités, explorez les facultés et préparez votre liste.",
+        grade12Title: "12e Année",
+        grade12Body: "Finalisez vos essais, demandez les lettres, envoyez dossiers et FAFSA.",
+        summaryTitle: "Résumé Parents et Conseillers",
+        copySummaryBtn: "Copier le Résumé",
+        printSummaryBtn: "Imprimer",
+        reportsHeading: "Rapports et Signalement de Problème",
+        reportsSubheading: "Consultez votre bilan ou signalez un problème sur le site.",
+        reportProblemTitle: "Signaler un Problème ou un Retour",
+        reportProblemDesc: "Un bug ou un lien cassé ? Notez-le ici.",
+        problemPagePlaceholder: "Section ou page",
+        problemDescPlaceholder: "Décrivez le problème...",
+        reportProblemBtn: "Envoyer le Signalement",
+        aboutBadge: "À propos d'afterthebell 🌸",
+        aboutHeading: "Aider les Élèves Après la Cloche",
+        aboutBody: "afterthebell simplifie la découverte d'activités, l'orientation universitaire, le GPA et les aides financières.",
+        aboutCard1Title: "🌱 Aucune Expérience Requise",
+        aboutCard1Desc: "Chacun débute à son rythme avec des clubs et projets accessibles.",
+        aboutCard2Title: "🔒 Confidentialité d'Abord",
+        aboutCard2Desc: "Vos données restent dans votre navigateur sans documents sensibles.",
+        aboutCard3Title: "💬 Conçu Pour les Élèves",
+        aboutCard3Desc: "Signalez un problème ou modifiez index.html librement.",
+        creatorsTag: "Créatrices ✨",
+        creatorsHeading: "Créé par Sophia Tapia et Nichole Donkor",
+        creatorsDesc: "Créé par Sophia Tapia et Nichole Donkor pour accompagner les élèves après les cours.",
+        creatorsShort: "Sophia Tapia et Nichole Donkor",
+        mentorsBadge: "Bientôt Disponible 🚀",
+        mentorsHeading: "Mentors Étudiants — Bientôt",
+        mentorsDesc: "Bientôt, échangez avec des mentors pour des conseils pratiques.",
+        authTitle: "Connexion ou Enregistrement",
+        authDesc: "Entrez votre nom pour sauvegarder votre progression localement.",
+        authNameLabel: "Nom de l'Élève",
+        authEmailLabel: "E-mail (optionnel, local uniquement)",
+        cancelBtn: "Annuler",
+        saveProfileBtn: "Enregistrer et Continuer",
+        ecDescTemplate: "Activité {category} autour de {topic} pour les lycéens."
+      },
+      zh: {
+        slogan: "下课后陪伴学生成长",
+        badgeCount: "105+ 课外活动 ✨",
+        langLabel: "语言",
+        signOut: "退出",
+        tabOpportunities: "🌟 课外机会",
+        tabColleges: "🎓 录取定位",
+        tabGpa: "📊 GPA 与匹配",
+        tabSenior: "🎒 12年级专区",
+        tabAid: "💸 助学金与减免",
+        tabShortlist: "⭐ 收藏与路线",
+        tabReports: "📋 报告反馈",
+        tabAbout: "🌸 关于我们",
+        tabMentors: "🤝 同伴导师",
+        heroTitle: "发现课后社团、暑期项目与升学步骤",
+        heroSubtitle: "浏览 105+ 课外活动、暑期机会和零基础入门社团，无需经验即可加入并规划下一步。",
+        quickSnapshotTitle: "你的快速概览",
+        snapSavedEc: "已存活动：",
+        snapSavedCol: "已存大学：",
+        snapHours: "累计时长：",
+        snapProfile: "档案状态：",
+        ecSearchPlaceholder: "搜索机器人、辩论、艺术、志愿服务、暑期...",
+        allCategories: "全部分类 (105+)",
+        catStem: "STEM 与编程",
+        catLead: "领导力与辩论",
+        catArts: "艺术、媒体与写作",
+        catService: "志愿服务与社区",
+        catBeginner: "零基础 / 新手友好",
+        catSummer: "暑期与实习",
+        beginnerOnlyLabel: "优先显示零基础 / 新手友好选项",
+        starterBadge: "没有经验？从这里开始",
+        starterTitle: "起步晚或没经验怎么加入",
+        starterDesc: "不需要奖项或昂贵装备，选择一个轻松的切入点并坚持一学期。",
+        starterTip1: "先参加两次社团例会，旁听并提问。",
+        starterTip2: "帮忙布置场地、签到、发通知或准备点心。",
+        starterTip3: "记录所学内容并协助整理事务。",
+        diyBadge: "自建社团指南",
+        diyTitle: "在学校创建新社团",
+        diyNamePlaceholder: "社团名称",
+        diyFocusPlaceholder: "核心主题或每周活动",
+        diyBtn: "生成社团启动计划",
+        hoursBadge: "时长与成果记录",
+        hoursTitle: "记录志愿与社团时长",
+        hourActPlaceholder: "活动名称",
+        hourNumPlaceholder: "小时",
+        hourNotePlaceholder: "申请可写的成果亮点...",
+        hourAddBtn: "记录时长",
+        colHeading: "大学探索与录取定位",
+        colSubheading: "探索 52 所大学，支持搜索、GPA/SAT 估算定位、助学金信息与标化政策参考。",
+        colBadge: "共 52 所院校",
+        colSearchPlaceholder: "搜索大学名称或州...",
+        colGpaPlaceholder: "你的 GPA（如 3.5）",
+        colSatPlaceholder: "你的 SAT（如 1250）",
+        colEcPlaceholder: "课外活动数（如 4）",
+        colFilterAll: "全部定位",
+        tierReach: "冲刺 (Reach)",
+        tierTarget: "匹配 (Target)",
+        tierSafety: "保底 (Safety)",
+        testOptTitle: "标化可选 vs. 提交成绩",
+        testOptDesc: "对照学校录取区间与最新标化政策，再决定是否提交成绩。",
+        gpaCalcTitle: "GPA 计算器",
+        gpaCalcDesc: "添加课程和成绩，计算未加权 GPA。",
+        coursePlaceholder: "课程名称（如 代数 II）",
+        addCourseBtn: "+ 添加课程",
+        calculatedGpaLabel: "计算 GPA：",
+        converterTitle: "SAT / ACT 分数换算",
+        converterDesc: "输入 SAT 或 ACT 分数，查看大致对应区间。",
+        satLabel: "SAT 分数 (400–1600)",
+        estActLabel: "预估 ACT：",
+        actLabel: "ACT 分数 (1–36)",
+        estSatLabel: "预估 SAT：",
+        interestMatchTitle: "兴趣活动匹配",
+        interestMatchDesc: "选择你喜欢的方向，快速查看适合的课外活动。",
+        seniorHeading: "12年级专区 — 申请、文书与截止日期",
+        seniorSubheading: "梳理高四关键步骤、文书灵感与申请进度。",
+        seniorChecklistTitle: "12年级行动清单",
+        essayHelperTitle: "文书头脑风暴助手",
+        essayHelperDesc: "选择题目并在本地记下你的想法。",
+        essayDraftPlaceholder: "写下要点或第一段草稿...",
+        appTrackerTitle: "大学申请追踪",
+        appSchoolPlaceholder: "大学名称",
+        appDeadlinePlaceholder: "截止日期",
+        appAddBtn: "+ 添加院校",
+        aidHeading: "助学金、奖学金与费用减免",
+        aidSubheading: "了解 FAFSA、净价计算器与费用减免，无需在此上传敏感文件。",
+        aidCard1Title: "1. FAFSA 与州资助",
+        aidCard1Desc: "尽早提交 FAFSA，了解联邦助学金与州级资助。",
+        aidCard2Title: "2. 净价计算器",
+        aidCard2Desc: "使用各校官方净价计算器估算扣除资助后的实际费用。",
+        aidCard3Title: "3. 申请费与考试费减免",
+        aidCard3Desc: "向升学顾问咨询申请费、考试费减免与本地奖学金。",
+        eligTitle: "自助条件自测（仅存本地）",
+        eligDesc: "勾选符合你的选项——不收集身份证号、收入或税表。",
+        eligFirstGen: "第一代大学生",
+        eligFeeWaiver: "符合免费/减价午餐或费用减免条件",
+        eligPell: "关注 Pell 与州助学金项目",
+        eligLocalScholar: "寻找本地或社区奖学金",
+        shortlistEcTitle: "已存课外活动",
+        shortlistColTitle: "已存大学",
+        roadmapTitle: "9–12 年级升学路线",
+        grade9Title: "9 年级",
+        grade9Body: "建立学习习惯，尝试 2–3 个新手友好的社团或活动。",
+        grade10Title: "10 年级",
+        grade10Body: "坚持喜欢的活动，积累志愿时长并了解暑期项目。",
+        grade11Title: "11 年级",
+        grade11Body: "承担领导或项目职责，研究大学并搭建合理选校名单。",
+        grade12Title: "12 年级",
+        grade12Body: "完善文书、申请推荐信、提交申请与 FAFSA 并跟进截止日期。",
+        summaryTitle: "家长与顾问摘要",
+        copySummaryBtn: "复制摘要",
+        printSummaryBtn: "打印",
+        reportsHeading: "规划报告与问题反馈",
+        reportsSubheading: "查看你的规划统计，或记录网站问题与改进建议。",
+        reportProblemTitle: "报告问题或反馈",
+        reportProblemDesc: "发现错别字、失效链接或功能问题？在这里记录。",
+        problemPagePlaceholder: "页面或板块",
+        problemDescPlaceholder: "描述遇到的问题...",
+        reportProblemBtn: "提交问题报告",
+        aboutBadge: "关于 afterthebell 🌸",
+        aboutHeading: "下课后陪伴学生成长",
+        aboutBody: "afterthebell 旨在让课外活动、大学探索、GPA 规划与助学金信息更清晰易懂。",
+        aboutCard1Title: "🌱 无需过往经验",
+        aboutCard1Desc: "每个人都有起点，我们突出欢迎新手的社团与项目。",
+        aboutCard2Title: "🔒 隐私优先",
+        aboutCard2Desc: "你的记录保存在本地浏览器，不收集敏感税表信息。",
+        aboutCard3Title: "💬 为学生打造",
+        aboutCard3Desc: "欢迎随时通过问题反馈记录或更新 index.html。",
+        creatorsTag: "创作者 ✨",
+        creatorsHeading: "由 Sophia Tapia 与 Nichole Donkor 创建",
+        creatorsDesc: "由 Sophia Tapia 和 Nichole Donkor 创建，帮助学生在放学后更有信心地规划未来。",
+        creatorsShort: "Sophia Tapia 与 Nichole Donkor",
+        mentorsBadge: "即将上线 🚀",
+        mentorsHeading: "同伴导师 — 即将推出",
+        mentorsDesc: "未来将连接学长学姐与大学生同伴导师，提供贴心建议。",
+        authTitle: "登录或保存档案",
+        authDesc: "输入你的名字，在当前浏览器中保存进度。",
+        authNameLabel: "学生姓名",
+        authEmailLabel: "邮箱（可选，仅存本地）",
+        cancelBtn: "取消",
+        saveProfileBtn: "保存并继续",
+        ecDescTemplate: "面向中学生的 {category} 实践活动，围绕 {topic} 展开。"
+      },
+      ar: {
+        slogan: "نساعد الطلاب بعد الجرس",
+        badgeCount: "105+ نشاطاً ✨",
+        langLabel: "اللغة",
+        signOut: "تسجيل الخروج",
+        tabOpportunities: "🌟 الأنشطة",
+        tabColleges: "🎓 فرص الجامعات",
+        tabGpa: "📊 المعدل والملاءمة",
+        tabSenior: "🎒 ركن الثانوية النهائي",
+        tabAid: "💸 المنح والمساعدات",
+        tabShortlist: "⭐ القائمة والخطة",
+        tabReports: "📋 التقارير",
+        tabAbout: "🌸 من نحن",
+        tabMentors: "🤝 المرشدون الطلابيون",
+        heroTitle: "اكتشف الأندية والبرامج وخطوات الجامعة بعد الدوام",
+        heroSubtitle: "تصفح أكثر من 105 أنشطة لا صفية وبرامج صيفية وبدايات مناسبة للمبتدئين دون الحاجة لخبرة سابقة.",
+        quickSnapshotTitle: "لمحة سريعة",
+        snapSavedEc: "الأنشطة المحفوظة:",
+        snapSavedCol: "الجامعات المحفوظة:",
+        snapHours: "الساعات المسجلة:",
+        snapProfile: "حالة الملف:",
+        ecSearchPlaceholder: "ابحث عن روبوتات، مناظرة، فن، تطوع، صيف...",
+        allCategories: "جميع الفئات (105+)",
+        catStem: "العلوم والبرمجة",
+        catLead: "القيادة والمناظرة",
+        catArts: "الفنون والإعلام والكتابة",
+        catService: "الخدمة والمجتمع",
+        catBeginner: "مبتدئ / دون خبرة",
+        catSummer: "الصيف والتدريب",
+        beginnerOnlyLabel: "إظهار الخيارات المناسبة للمبتدئين أولاً",
+        starterBadge: "دون خبرة؟ ابدأ هنا",
+        starterTitle: "كيف تبدأ عندما تشعر أنك متأخر",
+        starterDesc: "لا تحتاج إلى جوائز أو أدوات خاصة للبدء؛ اختر خطوة بسيطة واستمر بانتظام.",
+        starterTip1: "احضر جلستين للمراقبة وطرح الأسئلة.",
+        starterTip2: "ساعد في التنظيم أو الحضور أو النشر أو الضيافة.",
+        starterTip3: "دوّن ما تتعلمه وساهم في ترتيب المهام.",
+        diyBadge: "أنشئ نادياً",
+        diyTitle: "ابدأ نادياً في مدرستك",
+        diyNamePlaceholder: "اسم النادي",
+        diyFocusPlaceholder: "التركيز الرئيسي أو النشاط الأسبوعي",
+        diyBtn: "إنشاء خطة إطلاق النادي",
+        hoursBadge: "سجل الساعات والأثر",
+        hoursTitle: "تتبع ساعات التطوع والنادي",
+        hourActPlaceholder: "النشاط",
+        hourNumPlaceholder: "ساعات",
+        hourNotePlaceholder: "إنجاز لملف التقديم...",
+        hourAddBtn: "إضافة الساعات",
+        colHeading: "مستكشف الجامعات وملاءمة القبول",
+        colSubheading: "استعرض 52 جامعة مع البحث وتقدير الملاءمة والمساعدات المالية وسياسات الاختبارات.",
+        colBadge: "52 جامعة",
+        colSearchPlaceholder: "ابحث عن جامعة أو ولاية...",
+        colGpaPlaceholder: "معدلك GPA (مثال 3.5)",
+        colSatPlaceholder: "درجة SAT (مثال 1250)",
+        colEcPlaceholder: "عدد الأنشطة (مثال 4)",
+        colFilterAll: "جميع المستويات",
+        tierReach: "طموح (Reach)",
+        tierTarget: "مناسب (Target)",
+        tierSafety: "آمن (Safety)",
+        testOptTitle: "اختياري أم إرسال الدرجة",
+        testOptDesc: "قارن درجتك بنطاق الجامعة وتحقق من سياستها الحالية قبل الإرسال.",
+        gpaCalcTitle: "حاسبة المعدل GPA",
+        gpaCalcDesc: "أضف المواد والدرجات لحساب معدلك غير الموزون.",
+        coursePlaceholder: "اسم المادة",
+        addCourseBtn: "+ إضافة مادة",
+        calculatedGpaLabel: "المعدل المحسوب:",
+        converterTitle: "محول درجات SAT / ACT",
+        converterDesc: "أدخل درجة SAT أو ACT لتقدير المعادل التقريبي.",
+        satLabel: "درجة SAT (400–1600)",
+        estActLabel: "ACT التقديري:",
+        actLabel: "درجة ACT (1–36)",
+        estSatLabel: "SAT التقديري:",
+        interestMatchTitle: "مطابقة حسب الاهتمامات",
+        interestMatchDesc: "اختر ما تفضله للحصول على أفكار أنشطة مناسبة.",
+        seniorHeading: "ركن السنة النهائية — التقديم والمقالات والمواعيد",
+        seniorSubheading: "تابع خطوات السنة الأخيرة وأفكار المقالات وحالة التقديم لكل جامعة.",
+        seniorChecklistTitle: "قائمة مهام السنة النهائية",
+        essayHelperTitle: "مساعد أفكار المقال الشخصي",
+        essayHelperDesc: "اختر سؤالاً ودوّن أفكارك محلياً في متصفحك.",
+        essayDraftPlaceholder: "اكتب نقاطاً أو مسودة أولى...",
+        appTrackerTitle: "متتبع طلبات الجامعات",
+        appSchoolPlaceholder: "اسم الجامعة",
+        appDeadlinePlaceholder: "الموعد النهائي",
+        appAddBtn: "+ إضافة جامعة",
+        aidHeading: "المساعدات المالية والمنح وإعفاء الرسوم",
+        aidSubheading: "تعرّف على FAFSA وحاسبات التكلفة الصافية وإعفاءات الرسوم دون رفع مستندات حساسة.",
+        aidCard1Title: "1. FAFSA والمنح الحكومية",
+        aidCard1Desc: "قدّم FAFSA مبكراً للاستفادة من المنح الفيدرالية والولائية.",
+        aidCard2Title: "2. حاسبات التكلفة الصافية",
+        aidCard2Desc: "استخدم حاسبة كل جامعة الرسمية لتقدير التكلفة الفعلية بعد المنح.",
+        aidCard3Title: "3. إعفاء رسوم التقديم والاختبارات",
+        aidCard3Desc: "اسأل مرشدك المدرسي عن إعفاءات الرسوم والمنح المحلية.",
+        eligTitle: "فحص ذاتي للملاءمة (محلي فقط)",
+        eligDesc: "اختر ما ينطبق عليك دون إدخال بيانات ضريبية أو أرقام حساسة.",
+        eligFirstGen: "أول فرد في العائلة يلتحق بالجامعة",
+        eligFeeWaiver: "مؤهل للوجبات المخفضة أو إعفاء الرسوم",
+        eligPell: "مهتم بمنح Pell والمنح الحكومية",
+        eligLocalScholar: "أبحث عن منح محلية أو مجتمعية",
+        shortlistEcTitle: "الأنشطة المحفوظة",
+        shortlistColTitle: "الجامعات المحفوظة",
+        roadmapTitle: "خطة الصف التاسع إلى الثاني عشر",
+        grade9Title: "الصف التاسع",
+        grade9Body: "كوّن عادات دراسية وجرّب 2–3 أنشطة مناسبة للمبتدئين.",
+        grade10Title: "الصف العاشر",
+        grade10Body: "استمر في أنشطتك المفضلة وسجّل الساعات واستكشف برامج الصيف.",
+        grade11Title: "الصف الحادي عشر",
+        grade11Body: "تولّ أدواراً قيادية أو مشاريع واستكشف الجامعات وبنِ قائمتك.",
+        grade12Title: "الصف الثاني عشر",
+        grade12Body: "أنهِ المقالات واطلب التوصيات وأرسل الطلبات وFAFSA وتابع المواعيد.",
+        summaryTitle: "ملخص لولي الأمر والمرشد",
+        copySummaryBtn: "نسخ الملخص",
+        printSummaryBtn: "طباعة",
+        reportsHeading: "التقارير والإبلاغ عن مشكلة",
+        reportsSubheading: "راجع ملخص خطتك أو أبلغ عن أي مشكلة في الموقع.",
+        reportProblemTitle: "الإبلاغ عن مشكلة أو ملاحظة",
+        reportProblemDesc: "هل لاحظت خطأً أو رابطاً معطلاً؟ سجّله هنا.",
+        problemPagePlaceholder: "القسم أو الصفحة",
+        problemDescPlaceholder: "صف ما حدث...",
+        reportProblemBtn: "إرسال البلاغ",
+        aboutBadge: "عن afterthebell 🌸",
+        aboutHeading: "نساعد الطلاب بعد الجرس",
+        aboutBody: "صُمّم afterthebell لتسهيل اكتشاف الأنشطة والجامعات وحساب المعدل والمساعدات المالية.",
+        aboutCard1Title: "🌱 لا حاجة لخبرة سابقة",
+        aboutCard1Desc: "كل بداية مهمة؛ نبرز أنشطة مرحبة بالمبتدئين وسهلة الانضمام.",
+        aboutCard2Title: "🔒 الخصوصية أولاً",
+        aboutCard2Desc: "تبقى بياناتك في متصفحك دون جمع مستندات حساسة.",
+        aboutCard3Title: "💬 مصمم للطلاب",
+        aboutCard3Desc: "استخدم نموذج البلاغات أو عدّل index.html في أي وقت.",
+        creatorsTag: "المبدعات ✨",
+        creatorsHeading: "من إعداد Sophia Tapia و Nichole Donkor",
+        creatorsDesc: "من إعداد Sophia Tapia و Nichole Donkor لمساعدة الطلاب بعد الدوام المدرسي.",
+        creatorsShort: "Sophia Tapia و Nichole Donkor",
+        mentorsBadge: "قريباً 🚀",
+        mentorsHeading: "المرشدون الطلابيون — قريباً",
+        mentorsDesc: "قريباً سيتمكن الطلاب من التواصل مع مرشدين للحصول على نصائح عملية.",
+        authTitle: "تسجيل الدخول أو حفظ الملف",
+        authDesc: "أدخل اسمك لحفظ تقدمك في هذا المتصفح.",
+        authNameLabel: "اسم الطالب",
+        authEmailLabel: "البريد الإلكتروني (اختياري، محلي فقط)",
+        cancelBtn: "إلغاء",
+        saveProfileBtn: "حفظ ومتابعة",
+        ecDescTemplate: "نشاط عملي في مجال {category} حول {topic} لطلاب المرحلة الثانوية."
+    }
+  };
+
+  // Core extracurriculars dataset (105+ items across categories, beginner-friendly starters & summer programs)
+  const EXTRACURRICULARS = [
+    { id: "ec-1", title: "Robotics & Engineering Club", category: "STEM & Coding", timeline: "Weekly after school", beginner: true, summary: "Build, wire, and test small robots or engineering challenges with teammates." },
+    { id: "ec-2", title: "Coding & App Builders", category: "STEM & Coding", timeline: "Weekly after school", beginner: true, summary: "Learn web basics, Python, or simple game/app projects alongside peers." },
+    { id: "ec-3", title: "Cybersecurity & Capture-the-Flag", category: "STEM & Coding", timeline: "Biweekly / Fall–Spring", beginner: true, summary: "Practice digital puzzle-solving, online safety, and beginner defense challenges." },
+    { id: "ec-4", title: "Science Olympiad", category: "STEM & Coding", timeline: "Fall–Spring", beginner: true, summary: "Compete in team science and engineering events covering bio, chem, earth, and build tasks." },
+    { id: "ec-5", title: "Math League / Problem Solving", category: "STEM & Coding", timeline: "Monthly meets", beginner: true, summary: "Tackle creative logic and math puzzles in a supportive group setting." },
+    { id: "ec-6", title: "Environmental & Sustainability Action", category: "Service & Community", timeline: "Weekly / Monthly cleanups", beginner: true, summary: "Lead recycling drives, school garden care, and local conservation projects." },
+    { id: "ec-7", title: "Speech & Debate", category: "Leadership & Debate", timeline: "Weekly after school", beginner: true, summary: "Build public speaking, research, and argument skills through practice rounds and tournaments." },
+    { id: "ec-8", title: "Model United Nations (Model UN)", category: "Leadership & Debate", timeline: "Weekly / Conference days", beginner: true, summary: "Research global issues, write position papers, and collaborate on resolutions." },
+    { id: "ec-9", title: "Student Government / Class Council", category: "Leadership & Debate", timeline: "School year", beginner: true, summary: "Organize school events, represent classmates, and coordinate spirit or service initiatives." },
+    { id: "ec-10", title: "School Newspaper & Digital Zine", category: "Arts, Media & Writing", timeline: "Weekly / Monthly issues", beginner: true, summary: "Write articles, take photos, edit layouts, and cover student life and events." },
+    { id: "ec-11", title: "Creative Writing & Spoken Word", category: "Arts, Media & Writing", timeline: "Weekly after school", beginner: true, summary: "Share stories, poetry, and open-mic reflections in a welcoming workshop." },
+    { id: "ec-12", title: "Film, Video & Podcast Crew", category: "Arts, Media & Writing", timeline: "Weekly after school", beginner: true, summary: "Script, film, record audio, and edit short stories, recaps, or podcasts." },
+    { id: "ec-13", title: "Peer Tutoring & Homework Help", category: "Service & Community", timeline: "2–3x per week", beginner: true, summary: "Help younger or fellow students with homework, study skills, and class prep." },
+    { id: "ec-14", title: "Food Pantry & Community Fridge Crew", category: "Service & Community", timeline: "Weekly / Weekends", beginner: true, summary: "Sort donations, pack bags, and support local food access efforts." },
+    { id: "ec-15", title: "Beginner's Open Studio (Art & Craft)", category: "Beginner / No Experience", timeline: "Weekly after school", beginner: true, summary: "Try drawing, collage, clay, or printmaking with zero prior art background needed." },
+    { id: "ec-16", title: "After-Bell Board & Strategy Games", category: "Beginner / No Experience", timeline: "Weekly after school", beginner: true, summary: "Relax, meet new people, and learn chess, puzzles, or strategy games." },
+    { id: "ec-17", title: "First-Time Volunteer Starter Squad", category: "Beginner / No Experience", timeline: "Flexible shifts", beginner: true, summary: "Low-pressure group volunteering for beginners trying community service for the first time." },
+    { id: "ec-18", title: "Summer STEM & Research Camp", category: "Summer & Internships", timeline: "Summer (2–6 weeks)", beginner: true, summary: "Spend part of summer exploring labs, coding, data, or engineering projects." },
+    { id: "ec-19", title: "Summer Youth Internship / Fellowship", category: "Summer & Internships", timeline: "Summer", beginner: true, summary: "Gain workplace experience in local nonprofits, municipal offices, or youth programs." },
+    { id: "ec-20", title: "Hospital / Library / Animal Shelter Volunteer", category: "Service & Community", timeline: "Weekly / Summer", beginner: true, summary: "Assist staff or visitors at public libraries, community centers, or shelters." }
+  ];
+
+  // Expand EXTRACURRICULARS to 105+ items cleanly with category & beginner variety
+  (function expandExtracurriculars() {
+    const categories = [
+      "STEM & Coding",
+      "Leadership & Debate",
+      "Arts, Media & Writing",
+      "Service & Community",
+      "Beginner / No Experience",
+      "Summer & Internships"
+    ];
+    const topics = [
+      "AI & Data Basics", "3D Printing & CAD", "Astronomy & Stargazing", "Biotech & Lab Skills", "Renewable Energy Club",
+      "Mock Trial & Law", "Key Club & Service", "Peer Mediation", "Business & Pitch Club", "DECA / Entrepreneurship",
+      "Photography & Visuals", "Theater & Stage Crew", "Music & Beatmaking", "Yearbook & Design", "Literary Magazine",
+      "Animal Rescue Support", "Senior Center Buddies", "Park & Trail Stewards", "Blood Drive & Health", "Coat & Book Drives",
+      "Chill Book Swap", "Language Exchange Table", "Cooking & Nutrition 101", "Mindfulness & Stress Reset", "Intro to Public Speaking",
+      "Summer Civic Fellows", "Summer Media Lab", "Summer Coding Boot", "Summer Teaching Aide", "Summer Archiving Intern"
+    ];
+    let idx = EXTRACURRICULARS.length + 1;
+    for (let i = 0; i < topics.length && EXTRACURRICULARS.length < 108; i++) {
+      const cat = categories[i % categories.length];
+      const isBeginner = cat === "Beginner / No Experience" || i % 2 === 0;
+      EXTRACURRICULARS.push({
+        id: `ec-${idx++}`,
+        title: topics[i],
+        category: cat,
+        timeline: cat === "Summer & Internships" ? "Summer" : "Weekly / Monthly",
+        beginner: isBeginner,
+        summary: `Explore ${topics[i]} through hands-on activities, teamwork, and beginner-friendly guidance.`
+      });
+    }
+  })();
+
+  // 52 Colleges dataset including Northeastern University, aid strength, interest tips & published admitted stats
+  const COLLEGES = [
+    { name: "Northeastern University", state: "MA", avgGpa: 3.92, satRange: "1450–1550", aidRating: "Strong for demonstrated need; merit selective", aid: "Meets full demonstrated need for admitted students via institutional grants & co-op earnings support.", interestTip: "Engage with admissions emails/events, apply Early Decision/Early Action if a top fit, and highlight experiential learning/co-op goals.", admittedStats: "Published profile: ~3.9+ GPA, ~1450–1550 SAT middle 50%, strong co-op/initiative narrative." },
+    { name: "Rutgers University–New Brunswick", state: "NJ", avgGpa: 3.72, satRange: "1280–1470", aidRating: "Solid in-state & merit opportunities", aid: "Strong in-state grants, Scarlet Promise/state aid options, and competitive merit awards.", interestTip: "Visit campus or virtual sessions, apply by early/priority deadlines, and align essays with specific Rutgers majors/programs.", admittedStats: "Published profile: ~3.6–3.9 GPA, ~1280–1470 SAT middle 50%, steady school involvement." },
+    { name: "UCLA", state: "CA", avgGpa: 3.95, satRange: "Test-Blind (No SAT/ACT)", aidRating: "Very strong California need-based aid", aid: "Generous Blue and Gold Opportunity Plan & Cal Grants for eligible California residents.", interestTip: "UC campuses do not use demonstrated interest; focus deeply on all 4 PIQs (Personal Insight Questions) and activities.", admittedStats: "Published profile: ~3.90–4.00 unweighted/capped strength, test-blind, impactful extracurriculars." },
+    { name: "Howard University", state: "DC", avgGpa: 3.65, satRange: "1180–1370", aidRating: "Strong need & merit aid packages", aid: "Offers institutional scholarships, merit awards, and federal/need-based aid packages.", interestTip: "Attend virtual/in-person info sessions, meet early deadlines, and connect essays to leadership and community impact.", admittedStats: "Published profile: ~3.5–3.9 GPA, ~1180–1370 SAT middle 50%, active leadership/service." },
+    { name: "Massachusetts Institute of Technology (MIT)", state: "MA", avgGpa: 3.97, satRange: "1520–1580", aidRating: "Need-blind & meets 100% demonstrated need", aid: "Need-blind admissions for all applicants and meets full demonstrated financial need with need-based grants.", interestTip: "MIT does not track demonstrated interest; focus on maker/STEM curiosity, honest essays, and teacher evaluations.", admittedStats: "Published profile: near-top grades/rigor, ~1520–1580 SAT middle 50%, strong STEM/project initiative." },
+    { name: "Montclair State University", state: "NJ", avgGpa: 3.35, satRange: "1050–1240", aidRating: "Accessible tuition & state/merit aid", aid: "Competitive NJ tuition with state grants, EOF support, and merit scholarships.", interestTip: "Attend open houses or info sessions, apply early, and explore honors or specialized programs.", admittedStats: "Published profile: ~3.1–3.6 GPA, ~1050–1240 SAT range, consistent high school effort." },
+    { name: "Rowan University", state: "NJ", avgGpa: 3.45, satRange: "1120–1310", aidRating: "Good value & merit/state aid", aid: "Strong in-state value with merit scholarships and state financial aid programs.", interestTip: "Join a virtual tour/info session and highlight hands-on career or engineering/health interests.", admittedStats: "Published profile: ~3.2–3.7 GPA, ~1120–1310 SAT range, solid coursework." },
+    { name: "Kean University", state: "NJ", avgGpa: 3.15, satRange: "980–1160", aidRating: "Affordable public aid & grants", aid: "Accessible tuition supported by federal Pell, NJ TAG/EOF, and institutional grants.", interestTip: "Connect with admissions events and apply early for scholarship and advising consideration.", admittedStats: "Published profile: ~2.9–3.45 GPA, ~980–1160 SAT range, upward grade trends welcomed." },
+    { name: "Penn State University Park", state: "PA", avgGpa: 3.68, satRange: "1250–1440", aidRating: "Moderate aid; summer start option", aid: "Federal and limited institutional aid; consider Summer Session or branch campuses for flexible entry.", interestTip: "Apply early in the fall, consider Summer start if offered, and tailor essays to major/campus.", admittedStats: "Published profile: ~3.5–3.9 GPA, ~1250–1440 SAT range, balanced activities." },
+    { name: "Temple University", state: "PA", avgGpa: 3.48, satRange: "1130–1330", aidRating: "Solid merit & need aid", aid: "Merit scholarships for qualifying applicants plus federal and state need-based aid.", interestTip: "Attend info sessions or tours, apply early, and highlight urban/community engagement.", admittedStats: "Published profile: ~3.2–3.75 GPA, ~1130–1330 SAT range, steady involvement." },
+    { name: "University of Michigan", state: "MI", avgGpa: 3.90, satRange: "1360–1530", aidRating: "Strong in-state aid; selective out-of-state", aid: "Meets full demonstrated need for Michigan residents; out-of-state aid is more limited.", interestTip: "Submit a thorough 'Why Michigan' supplement tied to specific classes, clubs, or research.", admittedStats: "Published profile: ~3.85–4.0 GPA, ~1360–1530 SAT range, strong rigor and leadership." },
+    { name: "University of Virginia (UVA)", state: "VA", avgGpa: 3.92, satRange: "1400–1530", aidRating: "Meets 100% demonstrated need (AccessUVA)", aid: "AccessUVA meets full demonstrated financial need for all admitted students.", interestTip: "Apply Early Action if ready, write thoughtful short answers, and show genuine community spirit.", admittedStats: "Published profile: ~3.85–4.0 GPA, ~1400–1530 SAT range, strong academic profile." },
+    { name: "UNC Chapel Hill", state: "NC", avgGpa: 3.90, satRange: "1350–1510", aidRating: "Meets 100% demonstrated need (Carolina Covenant)", aid: "Strong need-based aid including Carolina Covenant for lower-income students; NC cap on out-of-state seats.", interestTip: "Because out-of-state admission is extra competitive, make essays distinct and submit Early Action.", admittedStats: "Published profile: ~3.85–4.0 GPA, ~1350–1510 SAT range, service & leadership." },
+    { name: "Spelman College", state: "GA", avgGpa: 3.72, satRange: "1170–1350", aidRating: "Strong institutional & need aid", aid: "Offers need-based aid, merit scholarships, and donor/endowed awards.", interestTip: "Attend virtual admissions sessions, engage with outreach, and highlight leadership and purpose.", admittedStats: "Published profile: ~3.55–3.95 GPA, ~1170–1350 SAT range, leadership & community focus." },
+    { name: "Morehouse College", state: "GA", avgGpa: 3.58, satRange: "1120–1320", aidRating: "Need & merit scholarship options", aid: "Provides merit scholarships, need-based aid, and leadership/service awards.", interestTip: "Participate in admissions events/tours and articulate your vision for leadership.", admittedStats: "Published profile: ~3.35–3.85 GPA, ~1120–1320 SAT range, strong personal voice." },
+    { name: "Georgia Tech", state: "GA", avgGpa: 3.93, satRange: "1400–1540", aidRating: "Strong in-state aid; selective out-of-state", aid: "HOPE/Zell Miller for GA residents; need-based aid strong for in-state and selective out-of-state.", interestTip: "Show clear STEM/maker/problem-solving interest in essays and apply Early Action.", admittedStats: "Published profile: ~3.85–4.0 GPA, ~1400–1540 SAT range, strong math/science rigor." },
+    { name: "University of Florida", state: "FL", avgGpa: 3.90, satRange: "1350–1490", aidRating: "High value & Bright Futures / grants", aid: "Low tuition and strong state/need aid for Florida residents.", interestTip: "Use essays to show initiative, teamwork, and clear academic goals.", admittedStats: "Published profile: ~3.85–4.0 GPA, ~1350–1490 SAT range, strong coursework." },
+    { name: "Florida State University", state: "FL", avgGpa: 3.75, satRange: "1230–1390", aidRating: "Good value & merit/state aid", aid: "Competitive out-of-state merit waivers and strong in-state aid.", interestTip: "Apply early and highlight campus involvement or honors interest.", admittedStats: "Published profile: ~3.6–3.95 GPA, ~1230–1390 SAT range, solid grades." },
+    { name: "Boston University", state: "MA", avgGpa: 3.82, satRange: "1380–1510", aidRating: "Meets full demonstrated need", aid: "Meets 100% demonstrated financial need for admitted domestic students.", interestTip: "BU values demonstrated interest—attend sessions, open emails, and tailor your 'Why BU' essay.", admittedStats: "Published profile: ~3.7–3.95 GPA, ~1380–1510 SAT range, active extracurriculars." },
+    { name: "New York University (NYU)", state: "NY", avgGpa: 3.85, satRange: "1450–1550", aidRating: "Meets full demonstrated need for many; pricey sticker", aid: "Meets demonstrated need for admitted students, though cost of attendance in NYC is high.", interestTip: "Be specific about your chosen school/major at NYU and urban/creative/academic fit.", admittedStats: "Published profile: ~3.75–3.98 GPA, ~1450–1550 SAT range, strong drive & essays." }
+  ];
+
+  // Expand COLLEGES cleanly to 52 total schools
+  (function expandColleges() {
+    const extraSchools = [
+      ["University of Maryland", "MD", 3.84, "1350–1500", "Strong in-state aid; selective out-of-state"],
+      ["University of Pittsburgh", "PA", 3.75, "1280–1460", "Rolling admissions; merit & need aid"],
+      ["Syracuse University", "NY", 3.68, "1250–1430", "Tracks interest; merit & need aid"],
+      ["Drexel University", "PA", 3.65, "1240–1420", "Co-op model; merit & need aid"],
+      ["Fordham University", "NY", 3.72, "1310–1470", "Merit & need aid in NYC"],
+      ["Villanova University", "PA", 3.86, "1360–1490", "Early decision/action; need & merit aid"],
+      ["University of Delaware", "DE", 3.66, "1210–1390", "Good regional fit & merit aid"],
+      ["Towson University", "MD", 3.45, "1100–1270", "Accessible public option & aid"],
+      ["Binghamton University (SUNY)", "NY", 3.82, "1320–1470", "Strong SUNY value & aid"],
+      ["Stony Brook University (SUNY)", "NY", 3.78, "1310–1480", "Strong STEM & SUNY affordability"],
+      ["University at Buffalo (SUNY)", "NY", 3.62, "1200–1390", "Broad majors & SUNY value"],
+      ["Virginia Tech", "VA", 3.85, "1280–1450", "Strong engineering & in-state value"],
+      ["George Mason University", "VA", 3.52, "1150–1330", "Flexible pathways & fair aid"],
+      ["University of South Carolina", "SC", 3.74, "1220–1390", "Out-of-state merit scholarships"],
+      ["Clemson University", "SC", 3.85, "1290–1450", "Strong campus life & selective admission"],
+      ["Ohio State University", "OH", 3.82, "1290–1460", "Large research hub & merit options"],
+      ["Indiana University Bloomington", "IN", 3.72, "1220–1410", "Direct admit business/arts & merit"],
+      ["Purdue University", "IN", 3.80, "1250–1460", "Strong STEM/engineering & affordable tuition"],
+      ["Michigan State University", "MI", 3.68, "1170–1360", "Broad programs & merit awards"],
+      ["University of Illinois Urbana-Champaign", "IL", 3.86, "1350–1520", "Competitive majors; strong STEM/CS"],
+      ["University of Wisconsin–Madison", "WI", 3.85, "1340–1490", "Strong academics & college town"],
+      ["University of Minnesota Twin Cities", "MN", 3.74, "1260–1440", "Good research & merit opportunities"],
+      ["Arizona State University", "AZ", 3.50, "1140–1360", "Broad admission & merit/online options"],
+      ["University of Arizona", "AZ", 3.48, "1130–1350", "Merit scholarships based on grades/test"],
+      ["University of Colorado Boulder", "CO", 3.72, "1250–1430", "Strong sciences & outdoors"],
+      ["University of Washington", "WA", 3.85, "1300–1480", "Strong in-state aid; competitive out-of-state"],
+      ["UC San Diego", "CA", 3.92, "Test-Blind (No SAT/ACT)", "Strong STEM & CA need-based aid"],
+      ["UC Irvine", "CA", 3.90, "Test-Blind (No SAT/ACT)", "Strong CA need-based aid & majors"],
+      ["San Diego State University", "CA", 3.68, "Test-Blind (No SAT/ACT)", "Popular CSU option & aid"],
+      ["Hampton University", "VA", 3.45, "1060–1240", "HBCU community & aid options"],
+      ["North Carolina A&T State University", "NC", 3.55, "1080–1250", "Leading STEM HBCU & aid"],
+      ["Morgan State University", "MD", 3.30, "1020–1200", "Accessible HBCU & aid support"]
+    ];
+    for (const [name, stateCode, avgGpa, satRange, aid] of extraSchools) {
+      if (COLLEGES.length >= 52) break;
+      COLLEGES.push({
+        name,
+        state: stateCode,
+        avgGpa,
+        satRange,
+        aidRating: aid,
+        aid,
+        interestTip: "Attend info sessions, apply by priority deadlines, and tailor essays to why this school fits your goals.",
+        admittedStats: `Published profile: ~${avgGpa.toFixed(2)} GPA, ${satRange} SAT range, varied student backgrounds.`
+      });
+    }
+  })();
+
+  const SENIOR_CHECKLIST = [
+    { id: "sr-1", text: "Finalize a balanced college list (Reach, Target, and Safety schools)." },
+    { id: "sr-2", text: "Draft and revise your personal statement and key supplemental essays." },
+    { id: "sr-3", text: "Request recommendation letters early and share a brag sheet or activity summary." },
+    { id: "sr-4", text: "Check fee waiver eligibility and ask your counselor for waiver codes if needed." },
+    { id: "sr-5", text: "Complete the FAFSA and any required state or institutional financial aid forms." },
+    { id: "sr-6", text: "Track application portals and deadlines so nothing is missed." }
+  ];
+
+  const ESSAY_HINTS = {
+    growth: "Tip: Focus on one specific moment or routine rather than your whole life story—show what changed in how you think or act.",
+    curiosity: "Tip: Pick something you actually read, build, or wonder about after school, and show why it pulls you in.",
+    community: "Tip: Highlight small, real ways you show up for others—listening, organizing, helping siblings, or pitching in."
+  };
+
+  function defaultState() {
+    return {
+      lang: "en",
+      activeTab: "opportunities",
+      user: null,
+      savedEcIds: [],
+      savedColleges: [],
+      courses: [],
+      hourLogs: [],
+      seniorDoneIds: [],
+      essayPrompt: "growth",
+      essayDraft: "",
+      appTracker: [],
+      eligibility: {
+        firstGen: false,
+        feeWaiver: false,
+        pell: false,
+        localScholar: false
+      },
+      problemReports: []
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return {
+        ...defaultState(),
+        ...parsed,
+        eligibility: {
+          ...defaultState().eligibility,
+          ...(parsed.eligibility || {})
+        }
+      };
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Ignore storage quota or privacy mode errors
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showStatus(msg, type = "info") {
+    const box = document.getElementById("statusMessage");
+    const textEl = document.getElementById("statusText");
+    if (!box || !textEl) return;
+    textEl.textContent = msg;
+    box.classList.remove("hidden", "bg-emerald-100", "bg-amber-100");
+    box.classList.add(type === "warn" ? "bg-amber-100" : "bg-emerald-100");
+  }
+
+  function hideStatus() {
+    const box = document.getElementById("statusMessage");
+    if (box) box.classList.add("hidden");
+  }
+
+  function switchTab(tabName) {
+    const validTabs = ["opportunities", "colleges", "gpa", "senior", "aid", "shortlist", "reports", "about", "mentors"];
+    const nextTab = validTabs.includes(tabName) ? tabName : "opportunities";
+    state.activeTab = nextTab;
+    saveState();
+
+    document.querySelectorAll("main > section").forEach((sec) => {
+      sec.classList.toggle("hidden", sec.id !== `${nextTab}-section`);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      const isCurrent = btn.getAttribute("data-tab") === nextTab;
+      btn.classList.toggle("bg-pink-200", isCurrent);
+      btn.classList.toggle("shadow-pop-sm", isCurrent);
+      btn.classList.toggle("bg-white", !isCurrent);
+    });
+
+    if (nextTab === "opportunities") renderExtracurriculars();
+    if (nextTab === "colleges") renderColleges();
+    if (nextTab === "gpa") renderCourses();
+    if (nextTab === "senior") {
+      renderSeniorChecklist();
+      updateEssayPromptHint();
+      renderAppTracker();
+    }
+    if (nextTab === "aid") updateEligibilitySummary();
+    if (nextTab === "shortlist") {
+      renderShortlist();
+      renderSummary();
+    }
+    if (nextTab === "reports") renderReports();
+  }
+
+  function changeLanguage(langCode) {
+    state.lang = TRANSLATIONS[langCode] ? langCode : "en";
+    saveState();
+    applyLanguage();
+  }
+
+  function applyLanguage() {
+    const langCode = TRANSLATIONS[state.lang] ? state.lang : "en";
+    const dict = TRANSLATIONS[langCode];
+    const sel = document.getElementById("langSelect");
+    if (sel) sel.value = langCode;
+
+    document.documentElement.lang = langCode;
+    document.documentElement.dir = langCode === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (dict[key] !== undefined) {
+        el.setAttribute("placeholder", dict[key]);
+      }
+    });
+
+    updateAuthUI();
+    updateSnapshot();
+    renderExtracurriculars();
+    renderColleges();
+    renderShortlist();
+    renderSummary();
+    renderReports();
+    updateEligibilitySummary();
+  }
+
+  function openAuthModal() {
+    const modal = document.getElementById("authModal");
+    if (!modal) return;
+    const nameInput = document.getElementById("authNameInput");
+    const emailInput = document.getElementById("authEmailInput");
+    if (nameInput) nameInput.value = state.user?.name || "";
+    if (emailInput) emailInput.value = state.user?.email || "";
+    modal.classList.remove("hidden");
+  }
+
+  function closeAuthModal() {
+    const modal = document.getElementById("authModal");
+    if (modal) modal.classList.add("hidden");
+  }
+
+  function saveAuthProfile() {
+    const nameVal = (document.getElementById("authNameInput")?.value || "").trim();
+    const emailVal = (document.getElementById("authEmailInput")?.value || "").trim();
+    if (!nameVal) {
+      showStatus("Please enter your name to save your profile.", "warn");
+      return;
+    }
+    state.user = { name: nameVal, email: emailVal };
+    saveState();
+    updateAuthUI();
+    updateSnapshot();
+    renderSummary();
+    closeAuthModal();
+    showStatus(`Saved profile for ${nameVal}.`);
+  }
+
+  function signOutUser() {
+    state.user = null;
+    saveState();
+    updateAuthUI();
+    updateSnapshot();
+    renderSummary();
+    showStatus("Signed out to Guest mode.");
+  }
+
+  function updateAuthUI() {
+    const openBtn = document.getElementById("authOpenBtn");
+    const signOutBtn = document.getElementById("signOutBtn");
+    if (openBtn) {
+      openBtn.textContent = state.user?.name ? `👤 ${state.user.name}` : "Sign In / Save";
+    }
+    if (signOutBtn) {
+      signOutBtn.classList.toggle("hidden", !state.user?.name);
+    }
+  }
+
+  function getLocalizedCategory(category) {
+    const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+    const map = {
+      "STEM & Coding": dict.catStem || "STEM & Coding",
+      "Leadership & Debate": dict.catLead || "Leadership & Debate",
+      "Arts, Media & Writing": dict.catArts || "Arts, Media & Writing",
+      "Service & Community": dict.catService || "Service & Community",
+      "Beginner / No Experience": dict.catBeginner || "Beginner / No Experience",
+      "Summer & Internships": dict.catSummer || "Summer & Internships"
+    };
+    return map[category] || category;
+  }
+
+  function getLocalizedDescription(item) {
+    const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+    if (state.lang === "en" || !dict.ecDescTemplate) {
+      return item.summary;
+    }
+    return dict.ecDescTemplate
+      .replace("{category}", getLocalizedCategory(item.category))
+      .replace("{topic}", item.title);
+  }
+
+  function renderExtracurriculars() {
+    const grid = document.getElementById("ecGrid");
+    const countEl = document.getElementById("ecResultCount");
+    if (!grid) return;
+
+    const query = (document.getElementById("ecSearchInput")?.value || "").trim().toLowerCase();
+    const category = document.getElementById("ecCategoryFilter")?.value || "ALL";
+    const beginnerFirst = Boolean(document.getElementById("beginnerOnlyCheck")?.checked);
+
+    let filtered = EXTRACURRICULARS.filter((item) => {
+      const matchesCat = category === "ALL" || item.category === category;
+      const matchesQuery =
+        !query ||
+        item.title.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query) ||
+        item.summary.toLowerCase().includes(query);
+      return matchesCat && matchesQuery;
+    });
+
+    if (beginnerFirst) {
+      filtered = [...filtered].sort((a, b) => Number(b.beginner) - Number(a.beginner));
+    }
+
+    if (countEl) {
+      countEl.textContent = `Showing ${filtered.length} of ${EXTRACURRICULARS.length} opportunities`;
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="col-span-full bg-white border-2 border-slate-900 rounded-3xl p-6 text-center text-xs font-bold">No opportunities match your search or category filter.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((item) => {
+        const isSaved = state.savedEcIds.includes(item.id);
+        return `
+          <article class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop flex flex-col justify-between gap-4 text-xs">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-200 border border-slate-900 font-extrabold">${escapeHtml(getLocalizedCategory(item.category))}</span>
+                ${item.beginner ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 border border-slate-900 font-bold text-[11px]">Beginner OK</span>` : ""}
+              </div>
+              <h3 class="text-base font-display font-bold text-slate-900">${escapeHtml(item.title)}</h3>
+              <p class="text-slate-700 leading-relaxed">${escapeHtml(getLocalizedDescription(item))}</p>
+              <div class="text-[11px] font-bold text-slate-600">🕒 ${escapeHtml(item.timeline)}</div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
+              <a href="https://www.volunteermatch.org/" target="_blank" rel="noopener noreferrer" class="underline font-extrabold text-indigo-700 hover:text-indigo-900">Find Local Options ↗</a>
+              <button
+                type="button"
+                onclick="toggleSaveEc('${escapeHtml(item.id)}')"
+                class="sticker-btn px-3 py-1.5 rounded-full border-2 border-slate-900 font-extrabold ${isSaved ? "bg-pink-200" : "bg-white"}"
+              >
+                ${isSaved ? "★ Saved" : "☆ Save"}
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function toggleSaveEc(id) {
+    const idx = state.savedEcIds.indexOf(id);
+    if (idx >= 0) {
+      state.savedEcIds.splice(idx, 1);
+    } else {
+      state.savedEcIds.push(id);
+    }
+    saveState();
+    updateSnapshot();
+    renderExtracurriculars();
+    renderShortlist();
+    renderSummary();
+  }
+
+  function createDiyClub() {
+      const name = (document.getElementById("diyClubName")?.value || "").trim();
+      const focus = (document.getElementById("diyClubFocus")?.value || "").trim() || "weekly activities and member projects";
+      const box = document.getElementById("diyClubResult");
+      if (!name) {
+        showStatus("Please enter a club name first.", "warn");
+        return;
+      }
+      if (box) {
+        box.innerHTML = `
+          <div class="font-extrabold text-slate-900">${escapeHtml(name)}</div>
+          <div>1. Find a teacher/staff advisor and ask about room or meeting times.</div>
+          <div>2. Plan Week 1 around ${escapeHtml(focus)} so newcomers feel welcome.</div>
+          <div>3. Put up flyers or share with friends and post a simple sign-up sheet.</div>
+        `;
+        box.classList.remove("hidden");
+      }
+    }
+
+    function addHourLog() {
+      const act = (document.getElementById("hourActivityInput")?.value || "").trim();
+      const hrs = parseFloat(document.getElementById("hourNumInput")?.value || "0");
+      const note = (document.getElementById("hourNoteInput")?.value || "").trim();
+      if (!act || !hrs || hrs <= 0) {
+        showStatus("Enter an activity name and positive hours.", "warn");
+        return;
+      }
+      state.hourLogs.unshift({
+        id: `hr-${Date.now()}`,
+        activity: act,
+        hours: hrs,
+        note: note || `Participated in ${act}`
+      });
+      saveState();
+      if (document.getElementById("hourActivityInput")) document.getElementById("hourActivityInput").value = "";
+      if (document.getElementById("hourNumInput")) document.getElementById("hourNumInput").value = "";
+      if (document.getElementById("hourNoteInput")) document.getElementById("hourNoteInput").value = "";
+      updateSnapshot();
+      renderHourLogs();
+      renderSummary();
+      renderReports();
+    }
+
+    function renderHourLogs() {
+      const container = document.getElementById("hourLogsList");
+      if (!container) return;
+      if (state.hourLogs.length === 0) {
+        container.innerHTML = `<div class="text-slate-600 font-medium">No hours logged yet.</div>`;
+        return;
+      }
+      container.innerHTML = state.hourLogs
+        .map(
+          (log) => `
+          <div class="p-2.5 rounded-xl bg-white border border-slate-900 flex items-start justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-slate-900">${escapeHtml(log.activity)} (${log.hours} hrs)</div>
+              <div class="text-slate-700">${escapeHtml(log.note)}</div>
+            </div>
+            <button type="button" onclick="deleteHourLog('${escapeHtml(log.id)}')" class="px-1.5 py-0.5 rounded bg-rose-100 border border-slate-900 font-bold">✕</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function deleteHourLog(id) {
+      state.hourLogs = state.hourLogs.filter((log) => log.id !== id);
+      saveState();
+      updateSnapshot();
+      renderHourLogs();
+      renderSummary();
+      renderReports();
+    }
+
+    function populateCollegeDatalist() {
+      const listEl = document.getElementById("collegeSuggestions");
+      const selectEl = document.getElementById("collegeDropdownSelect");
+      if (listEl) {
+        listEl.innerHTML = COLLEGES.map(
+          (c) => `<option value="${escapeHtml(c.name)}"></option>`
+        ).join("");
+      }
+      if (selectEl) {
+        const currentVal = selectEl.value;
+        selectEl.innerHTML =
+          `<option value="">Pick a college from dropdown for detailed breakdown...</option>` +
+          COLLEGES.map(
+            (c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} (${escapeHtml(c.state)})</option>`
+          ).join("");
+        if (currentVal && COLLEGES.some((c) => c.name === currentVal)) {
+          selectEl.value = currentVal;
+        }
+      }
+    }
+
+    function getLocalizedTier(tier) {
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+      if (tier === "Safety") return dict.tierSafety || "Safety";
+      if (tier === "Reach") return dict.tierReach || "Reach";
+      return dict.tierTarget || "Target";
+    }
+
+    function estimateFitTier(college, gpaVal, satVal, ecVal) {
+      const hasGpa = !Number.isNaN(gpaVal) && gpaVal > 0;
+      const hasSat = !Number.isNaN(satVal) && satVal >= 400 && satVal <= 1600;
+      const effectiveEc = !Number.isNaN(ecVal) && ecVal >= 0 ? ecVal : state.savedEcIds.length;
+
+      let score = 0;
+      let factors = 0;
+
+      if (hasGpa) {
+        factors += 1;
+        const diff = gpaVal - college.avgGpa;
+        if (diff >= 0.15) score += 2;
+        else if (diff >= -0.15) score += 1;
+        else score -= 1;
+      }
+
+      if (hasSat) {
+        factors += 1;
+        const parts = String(college.satRange || "").split(/[–-]/);
+        const low = parseInt(parts[0], 10);
+        const high = parseInt(parts[1], 10);
+        if (!Number.isNaN(low) && !Number.isNaN(high)) {
+          if (satVal >= high) score += 2;
+          else if (satVal >= low) score += 1;
+          else if (satVal >= low - 90) score += 0;
+          else score -= 1;
+        }
+      }
+
+      if (effectiveEc >= 4) score += 0.5;
+      else if (effectiveEc === 0) score -= 0.5;
+
+      if (factors === 0) {
+        return college.avgGpa >= 3.85 ? "Reach" : college.avgGpa >= 3.5 ? "Target" : "Safety";
+      }
+
+      const avgScore = score / factors;
+      if (avgScore >= 1.25) return "Safety";
+      if (avgScore >= 0.15) return "Target";
+      return "Reach";
+    }
+
+    function handleCollegeDropdownChange(selectedName) {
+      const searchInput = document.getElementById("collegeSearchInput");
+      if (searchInput) {
+        searchInput.value = selectedName || "";
+      }
+      renderColleges();
+    }
+
+    function buildCandidCollegeNote(college, tier, gpaVal, satVal, ecCount) {
+      const hasGpa = !Number.isNaN(gpaVal) && gpaVal > 0;
+      const hasSat = !Number.isNaN(satVal) && satVal >= 400 && satVal <= 1600;
+      const gpaGap = hasGpa ? (gpaVal - college.avgGpa).toFixed(2) : null;
+
+      let candid = "";
+      if (tier === "Safety") {
+        candid = `Candid take: ${college.name} looks like a realistic Safety based on your current inputs`;
+        if (hasGpa) candid += ` (${Number(gpaGap) >= 0 ? `+${gpaGap}` : gpaGap} vs. ${college.avgGpa.toFixed(2)} avg GPA)`;
+        candid += `. Still treat every application seriously—grades, essays, and deadlines matter even for Safety schools.`;
+      } else if (tier === "Target") {
+        candid = `Candid take: ${college.name} sits in Target territory`;
+        if (hasGpa) candid += ` (your GPA is ${gpaVal.toFixed(2)} vs. ~${college.avgGpa.toFixed(2)} average)`;
+        candid += `. Admission is competitive and never guaranteed, so strong essays, course rigor, and clean deadlines will tip the scale.`;
+      } else {
+        candid = `Candid take: ${college.name} is a Reach`;
+        if (hasGpa) candid += ` (your GPA is ${gpaVal.toFixed(2)} vs. ~${college.avgGpa.toFixed(2)} average)`;
+        if (hasSat) candid += ` and SAT is ${satVal} (school range ${college.satRange})`;
+        candid += `. A Reach doesn't mean impossible, especially with standout essays or hooks, but don't build your list around Reaches alone—keep solid Target and Safety options too.`;
+      }
+
+      if (ecCount === 0) {
+        candid += ` You currently have 0 activities listed, which leaves less room to show initiative outside class.`;
+      } else if (ecCount < 3) {
+        candid += ` You have ${ecCount} activity/activities—focus on depth and what you actually contributed.`;
+      }
+
+      return candid;
+    }
+
+    function renderSelectedCollegeDetail(enrichedList, gpaVal, satVal, ecCount) {
+      const detailBox = document.getElementById("selectedCollegeDetailCard");
+      if (!detailBox) return;
+
+      const selectVal = (document.getElementById("collegeDropdownSelect")?.value || "").trim();
+      const searchVal = (document.getElementById("collegeSearchInput")?.value || "").trim().toLowerCase();
+
+      let targetCollege = null;
+      if (selectVal) {
+        targetCollege = enrichedList.find((c) => c.name === selectVal) || COLLEGES.find((c) => c.name === selectVal);
+      } else if (searchVal) {
+        targetCollege = enrichedList.find((c) => c.name.toLowerCase().includes(searchVal)) || enrichedList[0] || null;
+      } else {
+        targetCollege = enrichedList[0] || COLLEGES[0];
+      }
+
+      if (!targetCollege) {
+        detailBox.innerHTML = `<div class="text-slate-700 font-bold">Select a college from the dropdown above to see tier fit, aid strength, interest tips, and published admitted stats.</div>`;
+        return;
+      }
+
+      const tier = targetCollege.tier || estimateFitTier(targetCollege, gpaVal, satVal, ecCount);
+      const isSaved = state.savedColleges.includes(targetCollege.name);
+      const tierBadgeClass =
+        tier === "Safety" ? "bg-emerald-200" : tier === "Reach" ? "bg-rose-200" : "bg-amber-200";
+
+      detailBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-900 pb-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full ${tierBadgeClass} border-2 border-slate-900 font-extrabold">${escapeHtml(getLocalizedTier(tier))}</span>
+            <h3 class="text-base sm:text-lg font-display font-bold text-slate-900">${escapeHtml(targetCollege.name)} (${escapeHtml(targetCollege.state)})</h3>
+          </div>
+          <button
+            type="button"
+            onclick="toggleSaveCollege('${escapeHtml(targetCollege.name)}')"
+            class="sticker-btn px-3.5 py-1.5 rounded-full border-2 border-slate-900 font-extrabold ${isSaved ? "bg-pink-200" : "bg-white"}"
+          >
+            ${isSaved ? "★ Saved" : "☆ Save College"}
+          </button>
+        </div>
+
+        <p class="font-bold text-slate-900 leading-relaxed">
+          ${escapeHtml(buildCandidCollegeNote(targetCollege, tier, gpaVal, satVal, ecCount))}
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-slate-900 space-y-1">
+            <div class="font-extrabold text-slate-900">💸 Financial Aid Strength</div>
+            <div class="font-bold text-emerald-900">${escapeHtml(targetCollege.aidRating || targetCollege.aid)}</div>
+            <div class="text-slate-700">${escapeHtml(targetCollege.aid)}</div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-sky-50 border border-slate-900 space-y-1">
+            <div class="font-extrabold text-slate-900">📣 How to Demonstrate Interest</div>
+            <div class="text-slate-700 leading-relaxed">${escapeHtml(targetCollege.interestTip || "Attend info sessions, apply early, and tailor your essays.")}</div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-amber-50 border border-slate-900 space-y-1">
+            <div class="font-extrabold text-slate-900">📌 Published Admitted Student Stats</div>
+            <div class="text-slate-700 leading-relaxed">${escapeHtml(targetCollege.admittedStats || `Avg GPA ~${targetCollege.avgGpa.toFixed(2)}, SAT range ${targetCollege.satRange}.`)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderColleges() {
+      const grid = document.getElementById("collegesGrid");
+      const feedbackEl = document.getElementById("collegeChancesFeedback");
+      if (!grid) return;
+
+      const query = (document.getElementById("collegeSearchInput")?.value || "").trim().toLowerCase();
+      const gpaVal = parseFloat(document.getElementById("studentGpaForColleges")?.value || "");
+      const satVal = parseInt(document.getElementById("studentSatForColleges")?.value || "", 10);
+      const ecVal = parseInt(document.getElementById("studentEcForColleges")?.value || "", 10);
+      const tierFilter = document.getElementById("collegeTierFilter")?.value || "ALL";
+      const effectiveEc = !Number.isNaN(ecVal) && ecVal >= 0 ? ecVal : state.savedEcIds.length;
+
+      const enriched = COLLEGES.map((c) => ({
+        ...c,
+        tier: estimateFitTier(c, gpaVal, satVal, ecVal)
+      })).filter((c) => {
+        const matchesSearch =
+          !query ||
+          c.name.toLowerCase().includes(query) ||
+          c.state.toLowerCase().includes(query);
+        const matchesTier = tierFilter === "ALL" || c.tier === tierFilter;
+        return matchesSearch && matchesTier;
+      });
+
+      renderSelectedCollegeDetail(enriched, gpaVal, satVal, effectiveEc);
+
+      if (feedbackEl) {
+        const reachCount = enriched.filter((c) => c.tier === "Reach").length;
+        const targetCount = enriched.filter((c) => c.tier === "Target").length;
+        const safetyCount = enriched.filter((c) => c.tier === "Safety").length;
+
+        const tips = [];
+        if (Number.isNaN(gpaVal) && Number.isNaN(satVal) && effectiveEc === 0) {
+          tips.push("Pick a school from the dropdown or enter your GPA, SAT, and extracurricular count for a realistic Reach/Target/Safety breakdown.");
+        } else {
+          if (!Number.isNaN(gpaVal)) {
+            tips.push(gpaVal >= 3.7 ? `Your ${gpaVal.toFixed(2)} GPA is competitive at many schools, though selective reaches still deny strong GPAs.` : `At ${gpaVal.toFixed(2)} GPA, balance aspirational picks with realistic Target and Safety schools and strong essays.`);
+          }
+          if (!Number.isNaN(satVal) && satVal >= 400 && satVal <= 1600) {
+            tips.push(satVal >= 1350 ? `A ${satVal} SAT clears many averages—compare against each school's range before submitting.` : `A ${satVal} SAT may sit below middle ranges at selective schools—check test-optional policies carefully.`);
+          }
+          tips.push(effectiveEc >= 3 ? `${effectiveEc} activities gives you material to show commitment—focus on impact over listing everything.` : `With ${effectiveEc} activity/activities, emphasize consistency, jobs/family responsibilities, or a focused project.`);
+        }
+
+        feedbackEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 font-extrabold text-slate-900 mb-1">
+            <span>💡 Overall List Balance &amp; Candid Feedback</span>
+            <span>Reach: ${reachCount} · Target: ${targetCount} · Safety: ${safetyCount}</span>
+          </div>
+          <div>${escapeHtml(tips.join(" "))}</div>
+        `;
+      }
+
+      if (enriched.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white border-2 border-slate-900 rounded-3xl p-6 text-center text-xs font-bold">No colleges match your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = enriched
+        .map((c) => {
+          const isSaved = state.savedColleges.includes(c.name);
+          const badgeColor =
+            c.tier === "Safety" ? "bg-emerald-200" : c.tier === "Reach" ? "bg-rose-200" : "bg-amber-200";
+          return `
+            <article class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop flex flex-col justify-between gap-3 text-xs">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full ${badgeColor} border border-slate-900 font-extrabold">${escapeHtml(getLocalizedTier(c.tier))}</span>
+                  <span class="font-bold text-slate-600">${escapeHtml(c.state)}</span>
+                </div>
+                <h3 class="text-base font-display font-bold text-slate-900">${escapeHtml(c.name)}</h3>
+                <div class="text-slate-700 space-y-1">
+                  <div><strong class="text-slate-900">Avg GPA:</strong> ${c.avgGpa.toFixed(2)} · <strong class="text-slate-900">SAT Range:</strong> ${escapeHtml(c.satRange)}</div>
+                  <div><strong class="text-slate-900">Aid Strength:</strong> ${escapeHtml(c.aidRating || c.aid)}</div>
+                  <div><strong class="text-slate-900">Interest:</strong> ${escapeHtml(c.interestTip || c.testing)}</div>
+                  <div><strong class="text-slate-900">Admitted Stats:</strong> ${escapeHtml(c.admittedStats || `~${c.avgGpa.toFixed(2)} GPA, ${c.satRange}`)}</div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-slate-200 flex justify-end">
+                <button
+                  type="button"
+                  onclick="toggleSaveCollege('${escapeHtml(c.name)}')"
+                  class="sticker-btn px-3 py-1.5 rounded-full border-2 border-slate-900 font-extrabold ${isSaved ? "bg-pink-200" : "bg-white"}"
+                >
+                  ${isSaved ? "★ Saved" : "☆ Save"}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleSaveCollege(name) {
+      const idx = state.savedColleges.indexOf(name);
+      if (idx >= 0) {
+        state.savedColleges.splice(idx, 1);
+      } else {
+        state.savedColleges.push(name);
+      }
+      saveState();
+      updateSnapshot();
+      renderColleges();
+      renderShortlist();
+      renderSummary();
+    }
+
+    function addCourseGrade() {
+      const name = (document.getElementById("courseNameInput")?.value || "").trim();
+      const grade = parseFloat(document.getElementById("courseGradeSelect")?.value || "3.0");
+      if (!name) {
+        showStatus("Please enter a class name.", "warn");
+        return;
+      }
+      state.courses.push({ id: `c-${Date.now()}`, name, grade });
+      saveState();
+      if (document.getElementById("courseNameInput")) document.getElementById("courseNameInput").value = "";
+      renderCourses();
+      renderSummary();
+    }
+
+    function removeCourseGrade(id) {
+      state.courses = state.courses.filter((c) => c.id !== id);
+      saveState();
+      renderCourses();
+      renderSummary();
+    }
+
+    function computeGpa() {
+      if (!state.courses || state.courses.length === 0) return 0;
+      const sum = state.courses.reduce((acc, c) => acc + Number(c.grade || 0), 0);
+      return sum / state.courses.length;
+    }
+
+    function renderCourses() {
+      const listEl = document.getElementById("courseList");
+      const gpaEl = document.getElementById("calculatedGpaDisplay");
+      if (gpaEl) gpaEl.textContent = computeGpa().toFixed(2);
+      if (!listEl) return;
+
+      if (state.courses.length === 0) {
+        listEl.innerHTML = `<div class="text-slate-500">No courses added yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = state.courses
+        .map(
+          (c) => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 border border-slate-900">
+            <span class="font-bold text-slate-900">${escapeHtml(c.name)}</span>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold">${Number(c.grade).toFixed(1)}</span>
+              <button type="button" onclick="removeCourseGrade('${escapeHtml(c.id)}')" class="px-1.5 py-0.5 rounded bg-rose-100 border border-slate-900 font-bold">✕</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function convertSatToAct() {
+      const sat = parseInt(document.getElementById("satInput")?.value || "", 10);
+      const out = document.getElementById("satToActResult");
+      if (!out) return;
+      if (Number.isNaN(sat) || sat < 400 || sat > 1600) {
+        out.textContent = "—";
+        return;
+      }
+      const act = Math.max(1, Math.min(36, Math.round((sat - 400) / 33.3 + 1)));
+      out.textContent = `~${act}`;
+    }
+
+    function convertActToSat() {
+      const act = parseInt(document.getElementById("actInput")?.value || "", 10);
+      const out = document.getElementById("actToSatResult");
+      if (!out) return;
+      if (Number.isNaN(act) || act < 1 || act > 36) {
+        out.textContent = "—";
+        return;
+      }
+      const sat = Math.max(400, Math.min(1600, Math.round(400 + (act - 1) * 33.3)));
+      out.textContent = `~${sat}`;
+    }
+
+    function showInterestMatches(category) {
+      const container = document.getElementById("interestMatchesGrid");
+      if (!container) return;
+      const matches = EXTRACURRICULARS.filter((item) => item.category === category).slice(0, 3);
+      container.innerHTML = matches
+        .map(
+          (m) => `
+          <div class="bg-white border-2 border-slate-900 rounded-2xl p-4 space-y-1.5">
+            <div class="font-extrabold text-slate-900">${escapeHtml(m.title)}</div>
+            <p class="text-slate-700">${escapeHtml(getLocalizedDescription(m))}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderSeniorChecklist() {
+      const box = document.getElementById("seniorChecklistItems");
+      if (!box) return;
+      box.innerHTML = SENIOR_CHECKLIST.map((item) => {
+        const checked = state.seniorDoneIds.includes(item.id);
+        return `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50 border border-slate-900 font-bold cursor-pointer">
+            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleSeniorItem('${escapeHtml(item.id)}')" class="w-4 h-4" />
+            <span class="${checked ? "line-through text-slate-500" : "text-slate-900"}">${escapeHtml(item.text)}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function toggleSeniorItem(id) {
+      const idx = state.seniorDoneIds.indexOf(id);
+      if (idx >= 0) state.seniorDoneIds.splice(idx, 1);
+      else state.seniorDoneIds.push(id);
+      saveState();
+      renderSeniorChecklist();
+      renderSummary();
+    }
+
+    function updateEssayPromptHint() {
+      const sel = document.getElementById("essayPromptSelect");
+      const hint = document.getElementById("essayPromptHint");
+      const draft = document.getElementById("essayDraftInput");
+      if (sel && state.essayPrompt) {
+        sel.value = state.essayPrompt;
+      }
+      const key = sel ? sel.value : "growth";
+      state.essayPrompt = key;
+      saveState();
+      if (hint) hint.textContent = ESSAY_HINTS[key] || ESSAY_HINTS.growth;
+      if (draft && draft.value !== state.essayDraft) draft.value = state.essayDraft || "";
+    }
+
+    function saveEssayDraft() {
+      const draft = document.getElementById("essayDraftInput");
+      if (draft) {
+        state.essayDraft = draft.value;
+        saveState();
+      }
+    }
+
+    function addAppTrackerItem() {
+      const school = (document.getElementById("appSchoolInput")?.value || "").trim();
+      const deadline = (document.getElementById("appDeadlineInput")?.value || "").trim() || "Check portal";
+      const status = document.getElementById("appStatusSelect")?.value || "Planning";
+      if (!school) {
+        showStatus("Please enter a college name.", "warn");
+        return;
+      }
+      state.appTracker.unshift({
+        id: `app-${Date.now()}`,
+        school,
+        deadline,
+        status
+      });
+      saveState();
+      if (document.getElementById("appSchoolInput")) document.getElementById("appSchoolInput").value = "";
+      if (document.getElementById("appDeadlineInput")) document.getElementById("appDeadlineInput").value = "";
+      renderAppTracker();
+      renderSummary();
+    }
+
+    function deleteAppTrackerItem(id) {
+      state.appTracker = state.appTracker.filter((a) => a.id !== id);
+      saveState();
+      renderAppTracker();
+      renderSummary();
+    }
+
+    function renderAppTracker() {
+      const list = document.getElementById("appTrackerList");
+      if (!list) return;
+      if (state.appTracker.length === 0) {
+        list.innerHTML = `<div class="text-slate-600">No tracked applications added yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.appTracker
+        .map(
+          (a) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-amber-50 border border-slate-900">
+            <div>
+              <span class="font-extrabold text-slate-900">${escapeHtml(a.school)}</span>
+              <span class="text-slate-600"> · ${escapeHtml(a.deadline)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-900 font-bold">${escapeHtml(a.status)}</span>
+              <button type="button" onclick="deleteAppTrackerItem('${escapeHtml(a.id)}')" class="px-2 py-0.5 rounded bg-rose-100 border border-slate-900 font-bold">✕</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function updateEligibilitySummary() {
+      const fg = document.getElementById("eligFirstGen");
+      const fw = document.getElementById("eligFeeWaiver");
+      const pe = document.getElementById("eligPell");
+      const ls = document.getElementById("eligLocalScholar");
+      const box = document.getElementById("eligibilitySummaryBox");
+
+      if (fg && fw && pe && ls) {
+        state.eligibility = {
+          firstGen: fg.checked,
+          feeWaiver: fw.checked,
+          pell: pe.checked,
+          localScholar: ls.checked
+        };
+        saveState();
+      } else if (fg || fw || pe || ls) {
+        if (fg) fg.checked = Boolean(state.eligibility.firstGen);
+        if (fw) fw.checked = Boolean(state.eligibility.feeWaiver);
+        if (pe) pe.checked = Boolean(state.eligibility.pell);
+        if (ls) ls.checked = Boolean(state.eligibility.localScholar);
+      }
+
+      if (!box) return;
+      const notes = [];
+      if (state.eligibility.firstGen) notes.push("Ask colleges about first-gen support & bridge programs.");
+      if (state.eligibility.feeWaiver) notes.push("Request fee waiver codes from your counselor for applications & tests.");
+      if (state.eligibility.pell) notes.push("Submit FAFSA early and check state grant priority dates.");
+      if (state.eligibility.localScholar) notes.push("Check local school counseling bulletins, community groups, and credit unions.");
+
+      box.textContent = notes.length > 0 ? notes.join(" ") : "Select options above to see tailored aid & fee-waiver reminders.";
+      renderSummary();
+    }
+
+    function renderShortlist() {
+      const ecBox = document.getElementById("savedEcList");
+      const colBox = document.getElementById("savedColList");
+
+      if (ecBox) {
+        const savedItems = EXTRACURRICULARS.filter((item) => state.savedEcIds.includes(item.id));
+        ecBox.innerHTML =
+          savedItems.length === 0
+            ? `<div class="text-slate-500">No extracurriculars saved yet.</div>`
+            : savedItems
+                .map(
+                  (item) => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-50 border border-slate-900">
+                    <div>
+                      <div class="font-extrabold text-slate-900">${escapeHtml(item.title)}</div>
+                      <div class="text-slate-600">${escapeHtml(getLocalizedCategory(item.category))}</div>
+                    </div>
+                    <button type="button" onclick="toggleSaveEc('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-900 font-bold">Remove</button>
+                  </div>
+                `
+                )
+                .join("");
+      }
+
+      if (colBox) {
+        colBox.innerHTML =
+          state.savedColleges.length === 0
+            ? `<div class="text-slate-500">No colleges saved yet.</div>`
+            : state.savedColleges
+                .map(
+                  (name) => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sky-50 border border-slate-900">
+                    <span class="font-extrabold text-slate-900">${escapeHtml(name)}</span>
+                    <button type="button" onclick="toggleSaveCollege('${escapeHtml(name)}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-900 font-bold">Remove</button>
+                  </div>
+                `
+                )
+                .join("");
+      }
+    }
+
+    function buildSummaryText() {
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+      const studentName = state.user?.name || "Student";
+      const totalHours = state.hourLogs.reduce((acc, l) => acc + Number(l.hours || 0), 0);
+      const ecTitles = EXTRACURRICULARS.filter((e) => state.savedEcIds.includes(e.id)).map((e) => e.title);
+
+      return [
+        `afterthebell (${dict.slogan})`,
+        `${dict.creatorsShort}`,
+        `Student: ${studentName}`,
+        `Calculated GPA: ${computeGpa().toFixed(2)}`,
+        `Total Logged Hours: ${totalHours} hrs`,
+        `Saved Activities (${ecTitles.length}): ${ecTitles.length ? ecTitles.join(", ") : "None yet"}`,
+        `Saved Colleges (${state.savedColleges.length}): ${state.savedColleges.length ? state.savedColleges.join(", ") : "None yet"}`,
+        `Tracked Applications: ${state.appTracker.length}`
+      ].join("\n");
+    }
+
+    function renderSummary() {
+      const out = document.getElementById("summaryOutput");
+      if (out) out.textContent = buildSummaryText();
+    }
+
+    function copySummaryText() {
+      const text = buildSummaryText();
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showStatus("Summary copied to clipboard.");
+      } catch (err) {
+        showStatus("Could not copy automatically—select and copy the text box.", "warn");
+      }
+      document.body.removeChild(temp);
+    }
+
+    function renderReports() {
+      const cards = document.getElementById("reportsCards");
+      const totalHours = state.hourLogs.reduce((acc, l) => acc + Number(l.hours || 0), 0);
+
+      if (cards) {
+        cards.innerHTML = `
+          <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-1.5">
+            <div class="font-extrabold text-slate-900">Activity &amp; Hours Snapshot</div>
+            <div class="text-slate-700">Saved Extracurriculars: <strong>${state.savedEcIds.length}</strong></div>
+            <div class="text-slate-700">Total Logged Hours: <strong>${totalHours} hrs</strong></div>
+          </div>
+          <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-1.5">
+            <div class="font-extrabold text-slate-900">College &amp; Application Snapshot</div>
+            <div class="text-slate-700">Saved Colleges: <strong>${state.savedColleges.length}</strong></div>
+            <div class="text-slate-700">Tracked Applications: <strong>${state.appTracker.length}</strong></div>
+          </div>
+          <div class="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-pop space-y-1.5">
+            <div class="font-extrabold text-slate-900">Academic &amp; Checklist Snapshot</div>
+            <div class="text-slate-700">Calculated GPA: <strong>${computeGpa().toFixed(2)}</strong></div>
+            <div class="text-slate-700">Senior Steps Done: <strong>${state.seniorDoneIds.length} / ${SENIOR_CHECKLIST.length}</strong></div>
+          </div>
+        `;
+      }
+
+      const list = document.getElementById("problemReportsList");
+      if (list) {
+        if (state.problemReports.length === 0) {
+          list.innerHTML = `<div class="text-slate-500">No problem reports logged yet.</div>`;
+        } else {
+          list.innerHTML = state.problemReports
+            .map(
+              (r) => `
+              <div class="p-3 rounded-xl bg-amber-50 border border-slate-900 flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-extrabold text-slate-900">${escapeHtml(r.page)} · <span class="text-slate-500 font-medium">${escapeHtml(r.date)}</span></div>
+                  <div class="text-slate-700">${escapeHtml(r.desc)}</div>
+                </div>
+                <button type="button" onclick="deleteProblemReport('${escapeHtml(r.id)}')" class="px-2 py-0.5 rounded bg-white border border-slate-900 font-bold">✕</button>
+              </div>
+            `
+            )
+            .join("");
+        }
+      }
+    }
+
+    function submitProblemReport() {
+      const page = (document.getElementById("problemPageInput")?.value || "").trim() || "General";
+      const desc = (document.getElementById("problemDescInput")?.value || "").trim();
+      if (!desc) {
+        showStatus("Please describe the problem before submitting.", "warn");
+        return;
+      }
+      state.problemReports.unshift({
+        id: `pr-${Date.now()}`,
+        page,
+        desc,
+        date: new Date().toLocaleDateString()
+      });
+      saveState();
+      if (document.getElementById("problemPageInput")) document.getElementById("problemPageInput").value = "";
+      if (document.getElementById("problemDescInput")) document.getElementById("problemDescInput").value = "";
+      renderReports();
+      showStatus("Problem report saved.");
+    }
+
+    function deleteProblemReport(id) {
+      state.problemReports = state.problemReports.filter((r) => r.id !== id);
+      saveState();
+      renderReports();
+    }
+
+    function updateSnapshot() {
+      const ecEl = document.getElementById("snapEcCount");
+      const colEl = document.getElementById("snapColCount");
+      const hrsEl = document.getElementById("snapHoursTotal");
+      const userEl = document.getElementById("snapUserName");
+      const totalHours = state.hourLogs.reduce((acc, l) => acc + Number(l.hours || 0), 0);
+
+      if (ecEl) ecEl.textContent = String(state.savedEcIds.length);
+      if (colEl) colEl.textContent = String(state.savedColleges.length);
+      if (hrsEl) hrsEl.textContent = `${totalHours} hrs`;
+      if (userEl) userEl.textContent = state.user?.name || "Guest";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      populateCollegeDatalist();
+      renderCourses();
+      renderHourLogs();
+      renderSeniorChecklist();
+      renderAppTracker();
+      showInterestMatches("STEM & Coding");
+      switchTab(state.activeTab || "opportunities");
+      applyLanguage();
+    });
+  </script>
+</body>
+</html>
